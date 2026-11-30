@@ -23,6 +23,9 @@ Item {
             source: Globals.ApplicationInfo.about.icon
             anchors.horizontalCenter: parent.horizontalCenter
             width: EaStyle.Sizes.fontPixelSize * 5
+            // Loaded at the size shown: scaled down on the GPU, the
+            // 600 px PNG lost its thin outlines and looked ragged
+            sourceSize.width: width
             fillMode: Image.PreserveAspectFit
             antialiasing: true
         }
