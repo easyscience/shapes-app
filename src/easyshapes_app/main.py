@@ -17,6 +17,7 @@ from PySide6.QtCore import Qt
 from PySide6.QtCore import QUrl
 from PySide6.QtCore import qInstallMessageHandler
 from PySide6.QtGui import QGuiApplication
+from PySide6.QtGui import QIcon
 from PySide6.QtQml import QQmlApplicationEngine
 from PySide6.QtQml import qmlRegisterSingletonType
 
@@ -86,6 +87,7 @@ if __name__ == '__main__':
     console.debug('Backend class is registered as a singleton type for QML')
 
     app = QGuiApplication(sys.argv)
+    app.setWindowIcon(QIcon(str(CURRENT_DIR / 'Gui' / 'Resources' / 'Logos' / 'App.png')))
     console.debug(f'Qt Application created {app}')
 
     engine = QQmlApplicationEngine()
