@@ -20,12 +20,11 @@ Item {
         Image {
             id: appLogo
 
-            source: Globals.ApplicationInfo.about.icon
+            // Twice the width shown at the default scale. Shrunk from the
+            // 600 px App.png on the GPU, the logo looked ragged
+            source: Qt.resolvedUrl("../../Resources/Logos/App-140px.png")
             anchors.horizontalCenter: parent.horizontalCenter
             width: EaStyle.Sizes.fontPixelSize * 5
-            // Loaded at the size shown: scaled down on the GPU, the
-            // 600 px PNG lost its thin outlines and looked ragged
-            sourceSize.width: width
             fillMode: Image.PreserveAspectFit
             antialiasing: true
         }
