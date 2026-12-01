@@ -146,7 +146,7 @@ jobs:
     if: >-
       !cancelled() && needs.draft-release-notes.result != 'failure' &&
       !contains(needs.draft-release-notes.outputs.tag_name, '.post')
-    runs-on: macos-14
+    runs-on: macos-15
     defaults:
       run:
         shell: bash
