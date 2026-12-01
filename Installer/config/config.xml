@@ -7,7 +7,7 @@
     <Publisher>EasyScience</Publisher>
     <InstallerWindowIcon>../../src/easyshapes_app/Gui/Resources/Logos/App.png</InstallerWindowIcon>
     <InstallerApplicationIcon>../../src/easyshapes_app/Gui/Resources/Logos/App</InstallerApplicationIcon>
-    <StartMenuDir>EasyShapes</StartMenuDir>
+    <StartMenuDir>EasyScience\EasyShapes</StartMenuDir>
     <TargetDir>@ApplicationsDirUser@/EasyShapes</TargetDir>
     <WizardStyle>Modern</WizardStyle>
 </Installer>
