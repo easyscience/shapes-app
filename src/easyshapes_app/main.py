@@ -67,10 +67,8 @@ if __name__ == '__main__':
     from shapes.project.files import AppFileManager
 
     # Fills Project › Examples, unassembled, while the splash shows.
-    # shortcut: an example already there is never rebuilt, so a changed
-    # builder reaches only new installs; key the folders by version then
     try:
-        make_examples(AppFileManager().app_path / 'Examples')
+        make_examples(AppFileManager().app_path / 'Examples', version=_version.version)
     # Offline, or the library lacks a component: the app starts anyway,
     # and the next start tries again
     except (OSError, ValueError, KeyError) as err:
