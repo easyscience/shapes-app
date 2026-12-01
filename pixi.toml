@@ -252,7 +252,7 @@ license-check = 'python tools/license_headers.py check src/ tests/ --exclude-fro
 ####################################
 # 🚀 Other Development & Build Tasks
 ####################################
-freeze = 'pyinstaller src/easyshapes_app/main.py --name=easyshapes --log-level WARN --noconfirm --clean --windowed --onedir --icon=src/easyshapes_app/Gui/Resources/Logos/App.png --add-data=src/easyshapes_app:. --collect-all EasyApplication --additional-hooks-dir=tools/pyinstaller_hooks --paths=src/easyshapes_app'
+freeze = 'pyinstaller easyshapes.spec --log-level WARN --noconfirm --clean'
 freeze-licenses = 'python tools/collect_licenses.py'
 
 default-build = 'python -m build'
