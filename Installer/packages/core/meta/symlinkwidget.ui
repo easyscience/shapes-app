@@ -59,7 +59,7 @@
         </sizepolicy>
        </property>
        <property name="text">
-        <string>Create a link in ~/.local/bin</string>
+        <string>Add the easyshapes command for the terminal (~/.local/bin)</string>
        </property>
        <property name="checked">
         <bool>true</bool>
@@ -69,7 +69,7 @@
      <item>
       <widget class="QLabel" name="createUserLinkLabel">
        <property name="text">
-        <string>You may need to log in again before the link works.</string>
+        <string>You may need to log in again before the command works.</string>
        </property>
       </widget>
      </item>
