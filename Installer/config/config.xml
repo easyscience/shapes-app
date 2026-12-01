@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Installer>
+    <Name>EasyShapes</Name>
+    <!-- The build job writes the app version here -->
+    <Version>0.0.0</Version>
+    <Title>EasyShapes Installer</Title>
+    <Publisher>EasyScience</Publisher>
+    <InstallerWindowIcon>../../src/easyshapes_app/Gui/Resources/Logos/App.png</InstallerWindowIcon>
+    <InstallerApplicationIcon>../../src/easyshapes_app/Gui/Resources/Logos/App</InstallerApplicationIcon>
+    <StartMenuDir>EasyShapes</StartMenuDir>
+    <TargetDir>@ApplicationsDirUser@/EasyShapes</TargetDir>
+    <WizardStyle>Modern</WizardStyle>
+</Installer>

@@ -1,0 +1,4 @@
+The EasyShapes application is distributed under the GNU General Public
+License version 3 (GPL-3.0). The source code of EasyShapes is licensed
+under the BSD 3-Clause License. The installed application holds the
+licence text of every package it bundles in its licenses folder.
