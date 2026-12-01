@@ -10,4 +10,6 @@
     <StartMenuDir>EasyScience\EasyShapes</StartMenuDir>
     <TargetDir>@ApplicationsDirUser@/EasyShapes</TargetDir>
     <WizardStyle>Modern</WizardStyle>
+    <MaintenanceToolName>Uninstall EasyShapes</MaintenanceToolName>
+    <SupportsModify>false</SupportsModify>
 </Installer>

@@ -27,6 +27,9 @@ Component.prototype.createOperations = function () {
             component.addOperation("CreateShortcut", "@TargetDir@/easyshapes.exe",
                 "@StartMenuDir@/EasyShapes.lnk",
                 "workingDirectory=@TargetDir@");
+            component.addOperation("CreateShortcut", "@TargetDir@/@MaintenanceToolName@.exe",
+                "@StartMenuDir@/Uninstall EasyShapes.lnk", "--start-uninstaller",
+                "workingDirectory=@TargetDir@");
         }
     } else if (systemInfo.kernelType === "linux") {
         var page = component.userInterface("SymlinkWidget");
