@@ -81,8 +81,8 @@ jobs:
   build-windows:
     needs: draft-release-notes
     if: >-
-      !cancelled() && needs.draft-release-notes.result != 'failure'
-      && !contains(needs.draft-release-notes.outputs.tag_name, '.post')
+      !cancelled() && needs.draft-release-notes.result != 'failure' &&
+      !contains(needs.draft-release-notes.outputs.tag_name, '.post')
     runs-on: windows-2022
     defaults:
       run:
