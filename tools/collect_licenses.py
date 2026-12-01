@@ -4,8 +4,8 @@
 Copy the licence files of every package in the built app.
 
 Run after pixi run freeze. The files go into dist/easyshapes/licenses,
-one folder per package, with the app's own LICENSE, COPYING and
-DEPENDENCIES.md.
+one folder per package, with the app's own LICENSE, COPYING,
+COPYING.LESSER and DEPENDENCIES.md.
 """
 
 import ast
@@ -89,7 +89,7 @@ def main(build=BUILD, dist=DIST, prefix=Path(sys.prefix)):
         for file, relative in files:
             (target / name / relative).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(file, target / name / relative)
-    for own in ('LICENSE', 'COPYING', 'DEPENDENCIES.md'):
+    for own in ('LICENSE', 'COPYING', 'COPYING.LESSER', 'DEPENDENCIES.md'):
         shutil.copy2(ROOT / own, target)
 
 
