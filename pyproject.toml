@@ -142,7 +142,7 @@ template = '''
 """The app's version and commit date, from versioningit."""
 
 version = '{version}'
-date = '{committer_date:%Y-%m-%d}''''
+date = '{committer_date.year}-{committer_date.month:02}-{committer_date.day:02}''''
 
 ################################
 # Configuration for interrogate
