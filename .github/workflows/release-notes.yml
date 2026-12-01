@@ -78,6 +78,17 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ steps.bot.outputs.token }}
 
+      - name: Say that a docs-only release has no app files
+        if: contains(steps.draft.outputs.tag_name, '.post')
+        uses: softprops/action-gh-release@v3
+        with:
+          draft: true
+          tag_name: ${{ steps.draft.outputs.tag_name }}
+          append_body: true
+          body: 'Docs changes only. The app files are in the release before this one.'
+        env:
+          GITHUB_TOKEN: ${{ steps.bot.outputs.token }}
+
   build-windows:
     needs: draft-release-notes
     if: >-
@@ -275,3 +286,38 @@ jobs:
         with:
           name: installer-linux
           path: ${{ steps.installer.outputs.name }}
+
+  attach-installers:
+    needs: [draft-release-notes, build-windows, build-macos, build-linux]
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Download the installers
+        uses: ./.github/actions/download-artifact
+        with:
+          name: ''
+          pattern: installer-*
+          merge-multiple: true
+          path: installers
+
+      - name: Setup easyscience[bot]
+        id: bot
+        uses: ./.github/actions/setup-easyscience-bot
+        with:
+          app-id: ${{ vars.EASYSCIENCE_APP_ID }}
+          private-key: ${{ secrets.EASYSCIENCE_APP_KEY }}
+
+      - name: Attach the installers to the draft
+        uses: softprops/action-gh-release@v3
+        with:
+          draft: true
+          tag_name: ${{ needs.draft-release-notes.outputs.tag_name }}
+          files: installers/*
+        env:
+          GITHUB_TOKEN: ${{ steps.bot.outputs.token }}
