@@ -25,7 +25,7 @@ Component.prototype.createOperations = function () {
         }
         if (page && page.createStartMenuShortcut.checked) {
             component.addOperation("CreateShortcut", "@TargetDir@/easyshapes.exe",
-                "@UserStartMenuProgramsPath@/@StartMenuDir@/EasyShapes.lnk",
+                "@StartMenuDir@/EasyShapes.lnk",
                 "workingDirectory=@TargetDir@");
         }
     } else if (systemInfo.kernelType === "linux") {
