@@ -5,6 +5,7 @@ The app's entry point: the splash, the examples, then the window.
 """
 
 import logging
+import multiprocessing
 import os
 import subprocess  # noqa: S404 - only runs this app itself
 import sys
@@ -48,6 +49,7 @@ def show_splash():
 
 
 if __name__ == '__main__':
+    multiprocessing.freeze_support()
     if '--splash' in sys.argv:
         show_splash()
 
