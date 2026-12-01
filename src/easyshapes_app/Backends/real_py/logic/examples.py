@@ -104,8 +104,8 @@ def make_examples(folder, names=tuple(EXAMPLES), *, assemble=False, version=None
     The folder can be the app's Examples folder. Skip the examples the
     folder holds already. When version is given and differs from the
     version noted in the folder, rebuild them all and note the new
-    version. assemble=True also assembles each one, which takes
-    minutes, and needs GROMACS for an example with a buffer.
+    version. assemble=True also assembles each one, which takes minutes,
+    and needs GROMACS for an example with a buffer.
     """
     note = Path(folder) / 'version.txt'
     rebuild = version is not None and (

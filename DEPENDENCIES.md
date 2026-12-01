@@ -1,8 +1,8 @@
 # Third-party open-source software
 
 The source code of EasyShapes is licensed under the
-[BSD 3-Clause License](LICENSE). The EasyShapes application built from it
-is distributed under the
+[BSD 3-Clause License](LICENSE). The EasyShapes application built from
+it is distributed under the
 [GNU General Public License version 3](COPYING). The built application
 carries the licence text of every package it bundles in its `licenses`
 folder.
