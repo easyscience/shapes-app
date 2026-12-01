@@ -205,3 +205,69 @@ jobs:
         with:
           name: installer-macos
           path: ${{ steps.installer.outputs.name }}
+
+  build-linux:
+    needs: draft-release-notes
+    if: >-
+      !cancelled() && needs.draft-release-notes.result != 'failure' &&
+      !contains(needs.draft-release-notes.outputs.tag_name, '.post')
+    runs-on: ubuntu-22.04
+    defaults:
+      run:
+        shell: bash
+    env:
+      IFW_URL: https://download.qt.io/online/qtsdkrepository/linux_x64/ifw/tools_ifw_411/qt.tools.ifw.411/4.11.0-0-202603231357ifw-linux-x64.7z
+      IFW_SHA256: 79ef906970c7e4be9ec15447fd5acb0a8ae2ab41aef5f9184086ce3972eddbc7
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Tag the commit with the drafted version
+        if: needs.draft-release-notes.outputs.tag_name != ''
+        run: git tag "${{ needs.draft-release-notes.outputs.tag_name }}"
+
+      - name: Set up pixi
+        uses: ./.github/actions/setup-pixi
+
+      - name: Build the app and copy its licences
+        run: |
+          pixi run freeze
+          pixi run freeze-licenses
+
+      - name: Smoke test
+        timeout-minutes: 5
+        run: |
+          sudo apt-get install -y xvfb libxcb-cursor0 libxkbcommon-x11-0
+          xvfb-run -a dist/easyshapes/easyshapes --smoke-test
+
+      - name: Fetch QtIFW
+        run: |
+          curl -fsSL -o ifw.7z "$IFW_URL"
+          echo "$IFW_SHA256  ifw.7z" | sha256sum -c -
+          7z x ifw.7z -oifw > /dev/null
+
+      - name: Make the installer
+        id: installer
+        run: |
+          read -r version date < <(pixi run python -c \
+            "exec(open('src/easyshapes_app/_version.py').read()); print(version, date)")
+          sed -i "s|<Version>0.0.0</Version>|<Version>${version%%+*}</Version>|" \
+            Installer/config/config.xml Installer/packages/core/meta/package.xml
+          sed -i "s|<ReleaseDate>2000-01-01</ReleaseDate>|<ReleaseDate>$date</ReleaseDate>|" \
+            Installer/packages/core/meta/package.xml
+          cp COPYING Installer/packages/core/meta/
+          cp -r dist/easyshapes/. Installer/packages/core/data/
+          name="EasyShapes-$version-linux-x86_64"
+          ifw/bin/binarycreator --offline-only \
+            -c Installer/config/config.xml -p Installer/packages "$name.run"
+          zip -j "$name.zip" "$name.run"
+          echo "name=$name.zip" >> "$GITHUB_OUTPUT"
+
+      - name: Upload the installer
+        uses: ./.github/actions/upload-artifact
+        with:
+          name: installer-linux
+          path: ${{ steps.installer.outputs.name }}
