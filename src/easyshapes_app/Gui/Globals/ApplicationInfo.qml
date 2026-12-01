@@ -19,9 +19,9 @@ QtObject {
         'licenseUrl': 'https://github.com/easyscience/shapes-app/blob/master/LICENSE',
         // develop until the first release puts the file on master
         'dependenciesUrl': 'https://github.com/easyscience/shapes-app/blob/develop/DEPENDENCIES.md',
-        'version': '0.1.0',
+        'version': typeof pyAppVersion !== 'undefined' ? pyAppVersion : 'mock',
         'icon': Qt.resolvedUrl('../Resources/Logos/App.png'),
-        'date': new Date().toISOString().slice(0,10),
+        'date': typeof pyAppDate !== 'undefined' ? pyAppDate : new Date().toISOString().slice(0,10),
         'developerYearsFrom': '2025',
         'developerYearsTo': '2026',
         'description': '<b>EasyShapes</b> is a scientific software for generation of ordered<br>'
