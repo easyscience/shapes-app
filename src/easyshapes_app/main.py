@@ -15,6 +15,7 @@ from pathlib import Path
 import EasyApplication
 from PySide6.QtCore import QMetaObject
 from PySide6.QtCore import Qt
+from PySide6.QtCore import QTimer
 from PySide6.QtCore import QUrl
 from PySide6.QtCore import qInstallMessageHandler
 from PySide6.QtGui import QGuiApplication
@@ -130,6 +131,8 @@ if __name__ == '__main__':
     console.debug('Application event loop is about to start')
     if not engine.rootObjects():
         sys.exit(-1)
+    if '--smoke-test' in sys.argv:
+        QTimer.singleShot(5000, app.quit)
     exit_code = app.exec()
     # The window goes before the backend singleton: the other way
     # round, on Python's exit, QML bindings read a deleted backend
