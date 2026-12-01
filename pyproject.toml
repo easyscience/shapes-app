@@ -96,6 +96,9 @@ requires = ['hatchling', 'versioningit']
 # 'hatch' -- Build system for Python
 # https://hatch.pypa.io/
 
+[tool.hatch.build]
+artifacts = ['src/easyshapes_app/_version.py']
+
 [tool.hatch.build.targets.wheel]
 packages = ['src/easyshapes_app']
 
@@ -130,6 +133,17 @@ distance-dirty = '{base_version}+devdirty{distance}'  # example: 0.5.8+devdirty3
 method = 'git'
 match = ['v*']
 default-tag = 'v999.0.0'
+
+[tool.versioningit.write]
+file = 'src/easyshapes_app/_version.py'
+template = '''
+# SPDX-FileCopyrightText: 2026 EasyScience contributors <https://github.com/easyscience>
+# SPDX-License-Identifier: BSD-3-Clause
+"""The app's version and commit date, written by versioningit on install."""
+
+version = '{version}'
+date = '{committer_date:%Y-%m-%d}'
+'''
 
 ################################
 # Configuration for interrogate
