@@ -5,12 +5,14 @@ Copy the licence files of every package in the built app.
 
 Run after pixi run freeze. The files go into dist/easyshapes/licenses,
 one folder per package, with the app's own LICENSE, COPYING,
-COPYING.LESSER and DEPENDENCIES.md.
+COPYING.LESSER and DEPENDENCIES.md. Packages come from the pixi
+environment, or on Linux from the system (Debian packages).
 """
 
 import ast
 import json
 import shutil
+import subprocess  # noqa: S404 - only runs dpkg
 import sys
 import sysconfig
 from importlib.metadata import distributions
@@ -35,13 +37,32 @@ def bundled_sources(build=BUILD):
     return {Path(source) for _, source, _ in [*collected, *modules] if source != '-'}
 
 
+def debian_package(path):
+    """
+    Return the Debian package that installed a system file, or None.
+
+    The path is tried as given and with its links resolved, since
+    packages record /lib or /usr/lib.
+    """
+    for candidate in (path, path.resolve()):
+        result = subprocess.run(  # noqa: S603 - a path PyInstaller collected
+            ['dpkg', '-S', str(candidate)],  # noqa: S607 - the system's own dpkg
+            capture_output=True,
+            text=True,
+        )
+        if result.returncode == 0:
+            return result.stdout.split(':')[0]
+    return None
+
+
 def licence_files(sources, prefix):
     """
     Find the package owning each bundled file, and its licence files.
 
-    Only files inside the environment at prefix need an owner. Return
-    the licence files by package name, as (path, path in the package's
-    folder) pairs, and the bundled files no package owns.
+    Files inside the environment at prefix, and on Linux files from the
+    system's library folders, need an owner; the rest are the app's own.
+    Return the licence files by package name, as (path, path in the
+    package's folder) pairs, and the bundled files no package owns.
     """
     rest = {path for path in sources if path.is_relative_to(prefix)}
     found = {}
@@ -66,6 +87,14 @@ def licence_files(sources, prefix):
                 if name.parts[0].endswith('.dist-info')
                 and ('licenses' in name.parts or name.name.upper().startswith(LICENCE_NAMES))
             ]
+    for path in sources:
+        if str(path).startswith(('/lib/', '/usr/lib/')):
+            package = debian_package(path)
+            if package is None:
+                rest.add(path)
+                continue
+            copyright = Path('/usr/share/doc', package, 'copyright')
+            found[package] = [(copyright, Path('copyright'))] if copyright.is_file() else []
     return found, rest
 
 
