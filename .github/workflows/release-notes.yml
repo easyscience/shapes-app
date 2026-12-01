@@ -237,13 +237,6 @@ jobs:
           pixi run freeze
           pixi run freeze-licenses
 
-      - name: Show the OpenSSL files in the build
-        run: |
-          find dist/easyshapes \( -name '_ssl*' -o -name 'libssl*' -o -name 'libcrypto*' \)
-          for f in $(find dist/easyshapes -name '_ssl*'); do
-            LD_LIBRARY_PATH=dist/easyshapes/_internal ldd "$f"
-          done
-
       - name: Smoke test
         timeout-minutes: 5
         run: |
