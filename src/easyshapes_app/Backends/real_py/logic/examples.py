@@ -97,17 +97,23 @@ def build_sds_ball(path):
 EXAMPLES = {'MLV': build_mlv, 'SDSBall': build_sds_ball}
 
 
-def make_examples(folder, names=tuple(EXAMPLES), *, assemble=False):
+def make_examples(folder, names=tuple(EXAMPLES), *, assemble=False, version=None):
     """
     Save examples into a folder, each in a subfolder of its name.
 
     The folder can be the app's Examples folder. Skip the examples the
-    folder holds already. assemble=True also assembles each one, which
-    takes minutes, and needs GROMACS for an example with a buffer.
+    folder holds already. When version is given and differs from the
+    version noted in the folder, rebuild them all and note the new
+    version. assemble=True also assembles each one, which takes
+    minutes, and needs GROMACS for an example with a buffer.
     """
+    note = Path(folder) / 'version.txt'
+    rebuild = version is not None and (
+        not note.is_file() or note.read_text(encoding='utf-8') != version
+    )
     for name in names:
         path = Path(folder) / name
-        if path.exists():
+        if path.exists() and not rebuild:
             continue
         partial = path.with_name(f'{name}.partial')
         # Left by a run that failed
@@ -118,4 +124,7 @@ def make_examples(folder, names=tuple(EXAMPLES), *, assemble=False):
             # Keeps the assembled files in the folder, not in Temp
             project.save()
         # Renamed once complete: a failed run leaves no half example
+        shutil.rmtree(path, ignore_errors=True)
         partial.rename(path)
+    if version is not None:
+        note.write_text(version, encoding='utf-8')
