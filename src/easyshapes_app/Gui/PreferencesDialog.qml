@@ -273,14 +273,14 @@ EaElements.Dialog {
     // Persistent settings, under EasyApp's keys
 
     Settings {
-        location: EaGlobals.Vars.settingsFile // Gives WASM error on run
+        location: EaGlobals.Vars.settingsFile
         category: 'Preferences.Prompts'
         property alias enableToolTips: toolTipsCheckBox.checked
         property alias enableUserGuides: userGuidesCheckBox.checked
     }
 
     Settings {
-        location: EaGlobals.Vars.settingsFile // Gives WASM error on run
+        location: EaGlobals.Vars.settingsFile
         category: 'Preferences.Appearance'
         property alias autoCollapseSideBarGroups: autoCollapseCheckBox.checked
     }
