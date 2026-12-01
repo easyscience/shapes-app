@@ -71,7 +71,7 @@ if __name__ == '__main__':
         make_examples(AppFileManager().app_path / 'Examples', version=_version.version)
     # Offline, or the library lacks a component: the app starts anyway,
     # and the next start tries again
-    except (OSError, ValueError, KeyError) as err:
+    except (OSError, ValueError, LookupError) as err:
         console.error(f'The examples could not be made: {err}')
 
     qInstallMessageHandler(console.qmlMessageHandler)
