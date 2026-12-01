@@ -33,7 +33,7 @@
     <number>4</number>
    </property>
    <item row="0" column="0">
-    <widget class="QCheckBox" name="createDesktopShortcut">
+    <widget class="QCheckBox" name="createMenuEntry">
      <property name="sizePolicy">
       <sizepolicy hsizetype="MinimumExpanding" vsizetype="Minimum">
        <horstretch>0</horstretch>
@@ -41,7 +41,7 @@
       </sizepolicy>
      </property>
      <property name="text">
-      <string>Create desktop shortcut</string>
+      <string>Add EasyShapes to the applications menu</string>
      </property>
      <property name="checked">
       <bool>true</bool>
@@ -94,7 +94,7 @@
   </layout>
  </widget>
  <tabstops>
-  <tabstop>createDesktopShortcut</tabstop>
+  <tabstop>createMenuEntry</tabstop>
   <tabstop>createUserLink</tabstop>
  </tabstops>
  <connections/>

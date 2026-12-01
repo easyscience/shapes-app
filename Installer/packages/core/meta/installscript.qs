@@ -33,7 +33,7 @@ Component.prototype.createOperations = function () {
         }
     } else if (systemInfo.kernelType === "linux") {
         var page = component.userInterface("SymlinkWidget");
-        if (page && page.createDesktopShortcut.checked) {
+        if (page && page.createMenuEntry.checked) {
             component.addOperation("CreateDesktopEntry",
                 "@HomeDir@/.local/share/applications/EasyShapes.desktop",
                 "Type=Application\nName=EasyShapes\nExec=@TargetDir@/easyshapes\n" +
