@@ -59,6 +59,7 @@ if __name__ == '__main__':
     # Not at the top: shapespyer's job processes run this file's top
     # again. EasyApp's logger there would print their messages here,
     # instead of shapespyer sending them to the job's log file
+    import _version
     from Backends.real_backend import Backend
     from Backends.real_py.logic.examples import make_examples
     from EasyApplication.Logic.Logging import LoggerLevelHandler
@@ -102,6 +103,10 @@ if __name__ == '__main__':
     settings_url = QUrl.fromLocalFile(str(AppFileManager().app_path / 'settings.ini')).toString()
     engine.rootContext().setContextProperty('pySettingsPath', settings_url)
     console.debug(f'Settings file set to {settings_url}')
+
+    engine.rootContext().setContextProperty('pyAppVersion', _version.version)
+    engine.rootContext().setContextProperty('pyAppDate', _version.date)
+    console.debug(f'Version {_version.version} ({_version.date}) passed to QML')
 
     # ApplicationWindow.qml binds its level to the Preferences
     # logging level, so a change reaches the Python logger
