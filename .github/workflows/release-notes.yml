@@ -115,10 +115,38 @@ jobs:
       - name: Set up pixi
         uses: ./.github/actions/setup-pixi
 
+      - name: Decode the KeyLocker client certificate
+        if: github.ref == 'refs/heads/master'
+        env:
+          P12_BASE64: ${{ secrets.CODESIGN_WIN_CERT_P12_BASE64 }}
+        run: |
+          echo "$P12_BASE64" | base64 --decode > "$RUNNER_TEMP/client.p12"
+          echo "SM_CLIENT_CERT_FILE=$(cygpath -w "$RUNNER_TEMP/client.p12")" >> "$GITHUB_ENV"
+
+      - name: Install the KeyLocker signing tool
+        if: github.ref == 'refs/heads/master'
+        uses: digicert/code-signing-software-trust-action@v1
+        with:
+          simple-signing-mode: true
+
       - name: Build the app and copy its licences
         run: |
           pixi run freeze
           pixi run freeze-licenses
+
+      - name: Sign the app
+        if: github.ref == 'refs/heads/master'
+        env: &keylocker
+          SM_HOST: ${{ secrets.CODESIGN_WIN_KEYLOCKER_HOST }}
+          SM_API_KEY: ${{ secrets.CODESIGN_WIN_KEYLOCKER_API_KEY }}
+          SM_CLIENT_CERT_PASSWORD: ${{ secrets.CODESIGN_WIN_CERT_P12_PASSWORD }}
+          KEYPAIR_ALIAS: ${{ secrets.CODESIGN_WIN_KEYLOCKER_KEYPAIR_ALIAS }}
+          MSYS_NO_PATHCONV: '1'
+        run: |
+          smctl sign --simple --input dist/easyshapes/easyshapes.exe \
+            --keypair-alias "$KEYPAIR_ALIAS" --exit-non-zero-on-fail --failfast
+          signtool=$(ls "/c/Program Files (x86)/Windows Kits/10/bin/"*/x64/signtool.exe | sort | tail -1)
+          "$signtool" verify /pa /v dist/easyshapes/easyshapes.exe
 
       - name: Smoke test
         timeout-minutes: 5
@@ -145,6 +173,15 @@ jobs:
           ifw/bin/binarycreator.exe --offline-only \
             -c Installer/config/config.xml -p Installer/packages "$name"
           echo "name=$name" >> "$GITHUB_OUTPUT"
+
+      - name: Sign the installer
+        if: github.ref == 'refs/heads/master'
+        env: *keylocker
+        run: |
+          smctl sign --simple --input "${{ steps.installer.outputs.name }}" \
+            --keypair-alias "$KEYPAIR_ALIAS" --exit-non-zero-on-fail --failfast
+          signtool=$(ls "/c/Program Files (x86)/Windows Kits/10/bin/"*/x64/signtool.exe | sort | tail -1)
+          "$signtool" verify /pa /v "${{ steps.installer.outputs.name }}"
 
       - name: Upload the installer
         uses: ./.github/actions/upload-artifact
