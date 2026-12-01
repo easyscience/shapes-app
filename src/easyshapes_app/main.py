@@ -5,6 +5,7 @@ The app's entry point: the splash, the examples, then the window.
 """
 
 import logging
+import multiprocessing
 import os
 import subprocess  # noqa: S404 - only runs this app itself
 import sys
@@ -14,6 +15,7 @@ from pathlib import Path
 import EasyApplication
 from PySide6.QtCore import QMetaObject
 from PySide6.QtCore import Qt
+from PySide6.QtCore import QTimer
 from PySide6.QtCore import QUrl
 from PySide6.QtCore import qInstallMessageHandler
 from PySide6.QtGui import QGuiApplication
@@ -48,6 +50,7 @@ def show_splash():
 
 
 if __name__ == '__main__':
+    multiprocessing.freeze_support()
     if '--splash' in sys.argv:
         show_splash()
 
@@ -59,6 +62,7 @@ if __name__ == '__main__':
     # Not at the top: shapespyer's job processes run this file's top
     # again. EasyApp's logger there would print their messages here,
     # instead of shapespyer sending them to the job's log file
+    import _version
     from Backends.real_backend import Backend
     from Backends.real_py.logic.examples import make_examples
     from EasyApplication.Logic.Logging import LoggerLevelHandler
@@ -66,13 +70,11 @@ if __name__ == '__main__':
     from shapes.project.files import AppFileManager
 
     # Fills Project › Examples, unassembled, while the splash shows.
-    # shortcut: an example already there is never rebuilt, so a changed
-    # builder reaches only new installs; key the folders by version then
     try:
-        make_examples(AppFileManager().app_path / 'Examples')
+        make_examples(AppFileManager().app_path / 'Examples', version=_version.version)
     # Offline, or the library lacks a component: the app starts anyway,
     # and the next start tries again
-    except (OSError, ValueError, KeyError) as err:
+    except (OSError, ValueError, LookupError) as err:
         console.error(f'The examples could not be made: {err}')
 
     qInstallMessageHandler(console.qmlMessageHandler)
@@ -103,6 +105,10 @@ if __name__ == '__main__':
     engine.rootContext().setContextProperty('pySettingsPath', settings_url)
     console.debug(f'Settings file set to {settings_url}')
 
+    engine.rootContext().setContextProperty('pyAppVersion', _version.version)
+    engine.rootContext().setContextProperty('pyAppDate', _version.date)
+    console.debug(f'Version {_version.version} ({_version.date}) passed to QML')
+
     # ApplicationWindow.qml binds its level to the Preferences
     # logging level, so a change reaches the Python logger
     logger_level_handler = LoggerLevelHandler()
@@ -125,6 +131,8 @@ if __name__ == '__main__':
     console.debug('Application event loop is about to start')
     if not engine.rootObjects():
         sys.exit(-1)
+    if '--smoke-test' in sys.argv:
+        QTimer.singleShot(5000, app.quit)
     exit_code = app.exec()
     # The window goes before the backend singleton: the other way
     # round, on Python's exit, QML bindings read a deleted backend

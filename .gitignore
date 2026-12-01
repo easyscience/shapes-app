@@ -3,6 +3,7 @@ __pycache__/
 .venv/
 .coverage
 .pyc
+src/easyshapes_app/_version.py
 
 # Pixi
 .pixi/
