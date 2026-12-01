@@ -34,3 +34,13 @@ These come with EasyApp. All use the
   Sans Condensed and Encode Sans Expanded
 - [Nunito](https://fonts.google.com/specimen/Nunito)
 - [Font Awesome 5 Free](https://fontawesome.com) (Solid)
+
+## Source code
+
+- EasyShapes: <https://github.com/easyscience/shapes-app>. Each release
+  has a tag, and its release page links the source code of that version.
+- shapespyer and EasyApp: their repositories, linked above.
+- Qt and Qt for Python: <https://download.qt.io>
+- All other packages: conda-forge (<https://conda-forge.org>) and PyPI
+  (<https://pypi.org>). The file `pixi.lock` at a release's tag lists
+  their versions.
