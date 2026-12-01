@@ -232,6 +232,12 @@ jobs:
       - name: Set up pixi
         uses: ./.github/actions/setup-pixi
 
+      - name: Install the X libraries
+        run: |
+          sudo apt-get install -y xvfb libxcb-cursor0 libxcb-icccm4 libxcb-image0 \
+            libxcb-keysyms1 libxcb-render-util0 libxcb-shape0 libxcb-util1 libxcb-xkb1 \
+            libxkbcommon-x11-0
+
       - name: Build the app and copy its licences
         run: |
           pixi run freeze
@@ -239,11 +245,7 @@ jobs:
 
       - name: Smoke test
         timeout-minutes: 5
-        run: |
-          sudo apt-get install -y xvfb libxcb-cursor0 libxcb-icccm4 libxcb-image0 \
-            libxcb-keysyms1 libxcb-render-util0 libxcb-shape0 libxcb-util1 libxcb-xkb1 \
-            libxkbcommon-x11-0
-          xvfb-run -a dist/easyshapes/easyshapes --smoke-test
+        run: xvfb-run -a dist/easyshapes/easyshapes --smoke-test
 
       - name: Fetch QtIFW
         run: |
