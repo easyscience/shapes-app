@@ -42,12 +42,14 @@ Component.prototype.createOperations = function () {
     } else if (systemInfo.kernelType === "linux") {
         var page = component.userInterface("SymlinkWidget");
         if (page && page.createMenuEntry.checked) {
+            component.addOperation("Mkdir", "@HomeDir@/.local/share/applications");
             component.addOperation("CreateDesktopEntry",
                 "@HomeDir@/.local/share/applications/EasyShapes.desktop",
                 "Type=Application\nName=EasyShapes\nExec=@TargetDir@/easyshapes\n" +
                 "Icon=@TargetDir@/_internal/Gui/Resources/Logos/App.png\nCategories=Science;");
         }
         if (page && page.createUserLink.checked) {
+            component.addOperation("Mkdir", "@HomeDir@/.local/bin");
             component.addOperation("CreateLink", "@HomeDir@/.local/bin/easyshapes",
                 "@TargetDir@/easyshapes");
         }
