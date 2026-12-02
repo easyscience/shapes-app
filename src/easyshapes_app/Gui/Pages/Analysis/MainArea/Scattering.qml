@@ -14,7 +14,7 @@ import Gui.Globals as Globals
 
 
 // Main-area window: the SANS curves ticked Show in Scattering view, log I
-// against log q, each in its row's colour. QtGraphs has no log axis, so
+// against log q, each in its curve's colour. QtGraphs has no log axis, so
 // the backend sends log10 of q and I, and the axes label each decade 10ⁿ.
 // Staggered view lowers each further shown curve, here only; the legend
 // gives each one's factor. While a calculation runs, the top left shows
@@ -89,7 +89,7 @@ Rectangle {
     function redraw() {
         const count = root.curves ? root.curves.count : 0
         while (root.lines.length < count) {
-            const line = lineMaker.createObject(chart, { row: root.lines.length })
+            const line = lineMaker.createObject(chart)
             chart.addSeries(line)
             root.lines.push(line)
         }
@@ -130,13 +130,12 @@ Rectangle {
         }
     }
 
-    // A curve's line, in its row's colour
+    // A curve's line, in its curve's colour
     Component {
         id: lineMaker
         LineSeries {
-            property int row
             width: 2
-            color: Globals.Vars.scatteringColors[row] ?? '#898781'
+            color: Globals.Vars.scatteringColor(name)
             hoverable: root.hoverShown
         }
     }
@@ -408,7 +407,7 @@ Rectangle {
                             width: EaStyle.Sizes.fontPixelSize * 1.5
                             height: 3
                             radius: 1.5
-                            color: Globals.Vars.scatteringColors[modelData] ?? '#898781'
+                            color: Globals.Vars.scatteringColor(root.curves.get(modelData).name)
                         }
                         EaElements.Label {
                             textFormat: Text.RichText

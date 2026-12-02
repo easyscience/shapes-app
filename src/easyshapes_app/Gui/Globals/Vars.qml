@@ -33,15 +33,51 @@ QtObject {
     // backend
     property bool structureShowBonds: false
 
-    // Scattering: each curve's colour, by its row in Scattering view, for
-    // the list's swatches and the chart's lines. A categorical palette
-    // checked for colour-blind separation, with its own steps for the dark
-    // theme. Rows past the 8th draw in grey, #898781, where a row reads
-    // `scatteringColors[row] ?? '#898781'`: a 9th hue would not stay apart
-    // from the others
+    // Scattering: the curves' colours, for the list's swatches, the
+    // chart's lines and its legend. A categorical palette checked for
+    // colour-blind separation, with its own steps for the dark theme. A
+    // 9th hue would not stay apart from the others: past the 8th, grey
     readonly property var scatteringColors: EaStyle.Colors.isDarkPalette
         ? ['#3987e5', '#d95926', '#199e70', '#c98500', '#d55181', '#008300', '#9085e9', '#e66767']
         : ['#2a78d6', '#eb6834', '#1baf7a', '#eda100', '#e87ba4', '#008300', '#6250d6', '#e34948']
+    // Each listed curve's place in scatteringColors, by its name; -1 is
+    // grey. Kept while the curve is listed, so removing one leaves the
+    // others' colours alone. Not kept between launches
+    property var scatteringColorIndex: ({})
+
+    function scatteringColor(name) {
+        return scatteringColors[scatteringColorIndex[name]] ?? '#898781'
+    }
+
+    // A new curve, or a grey one, takes the first free colour
+    function _assignScatteringColors() {
+        const curves = BackendWrapper.scatteringCurves
+        const names = []
+        for (let row = 0; curves && row < curves.count; ++row)
+            names.push(curves.get(row).name)
+        const assigned = {}
+        for (const name of names) {
+            if (scatteringColorIndex[name] >= 0)
+                assigned[name] = scatteringColorIndex[name]
+        }
+        for (const name of names) {
+            if (name in assigned)
+                continue
+            const taken = Object.values(assigned)
+            assigned[name] = scatteringColors.findIndex((_, index) => !taken.includes(index))
+        }
+        scatteringColorIndex = assigned
+    }
+
+    // Another project with as many curves comes as dataChanged
+    property Connections _curvesWatch: Connections {
+        target: BackendWrapper.scatteringCurves
+        function onDataChanged() { vars._assignScatteringColors() }
+        function onModelReset() { vars._assignScatteringColors() }
+        function onRowsInserted() { vars._assignScatteringColors() }
+        function onRowsRemoved() { vars._assignScatteringColors() }
+    }
+    Component.onCompleted: _assignScatteringColors()
     // Scattering view: each further shown curve is drawn this many decades
     // lower, on the chart only. Off at first, not kept between launches
     property bool scatteringStaggered: false

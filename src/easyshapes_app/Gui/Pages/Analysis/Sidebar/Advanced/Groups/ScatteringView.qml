@@ -112,7 +112,7 @@ EaElements.GroupColumn {
                     width: parent.width
                     height: 3
                     radius: 1.5
-                    color: Globals.Vars.scatteringColors[index] ?? '#898781'
+                    color: Globals.Vars.scatteringColor(name)
                 }
             }
             // Hovering shows how the curve was calculated
