@@ -229,7 +229,6 @@ jobs:
         run: |
           pixi run freeze
           pixi run freeze-licenses
-          cp -R dist/easyshapes/licenses dist/easyshapes.app/Contents/Resources/
 
       - name: Smoke test
         timeout-minutes: 5
@@ -252,6 +251,7 @@ jobs:
             Installer/packages/core/meta/package.xml
           cp COPYING Installer/packages/core/meta/
           ditto dist/easyshapes.app Installer/packages/core/data/easyshapes.app
+          cp -R dist/easyshapes/licenses Installer/packages/core/data/
           name="EasyShapes-$version-macos-arm64"
           ifw/bin/binarycreator --offline-only \
             -c Installer/config/config.xml -p Installer/packages "$name.app"
