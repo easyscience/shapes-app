@@ -215,7 +215,17 @@ jobs:
       - name: Set up pixi
         uses: ./.github/actions/setup-pixi
 
+      - name: Import the signing certificate
+        if: github.ref == 'refs/heads/master'
+        uses: apple-actions/import-codesign-certs@v7
+        with:
+          p12-file-base64: ${{ secrets.CODESIGN_MAC_CERT_P12_BASE64 }}
+          p12-password: ${{ secrets.CODESIGN_MAC_CERT_P12_PASSWORD }}
+
       - name: Build the app and copy its licences
+        env:
+          CODESIGN_MAC_IDENTITY: ${{ github.ref == 'refs/heads/master' && secrets.CODESIGN_MAC_IDENTITY || '' }}
+          PYINSTALLER_STRICT_BUNDLE_CODESIGN_ERROR: '1'
         run: |
           pixi run freeze
           pixi run freeze-licenses

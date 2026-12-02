@@ -45,6 +45,8 @@ exe = EXE(
     name='easyshapes',
     console=os.environ.get('EASYSHAPES_CONSOLE') == '1',
     icon=ICON,
+    codesign_identity=os.environ.get('CODESIGN_MAC_IDENTITY') or None,
+    entitlements_file='easyshapes.entitlements',
 )
 coll = COLLECT(exe, a.binaries, a.datas, name='easyshapes')
 if sys.platform == 'darwin':
