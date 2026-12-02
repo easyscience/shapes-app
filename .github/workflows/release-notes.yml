@@ -252,6 +252,13 @@ jobs:
           cp COPYING Installer/packages/core/meta/
           ditto dist/easyshapes.app Installer/packages/core/data/easyshapes.app
           cp -R dist/easyshapes/licenses Installer/packages/core/data/
+          mkdir uninstaller
+          (cd uninstaller && ../ifw/bin/binarycreator --mt -c ../Installer/macos/uninstaller/config.xml)
+          codesign --force --sign - "uninstaller/Uninstall EasyShapes.app"
+          cp -R Installer/macos/packages/. Installer/packages/
+          mkdir -p Installer/packages/maintenancetool/data/maintenancetool
+          ditto "uninstaller/Uninstall EasyShapes.app" \
+            "Installer/packages/maintenancetool/data/maintenancetool/Uninstall EasyShapes.app"
           name="EasyShapes-$version-macos-arm64"
           ifw/bin/binarycreator --offline-only \
             -c Installer/config/config.xml -p Installer/packages "$name.app"

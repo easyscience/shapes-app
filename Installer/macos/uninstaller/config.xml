@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Installer>
+    <Name>EasyShapes</Name>
+    <Version>1.0.0</Version>
+    <Title>Uninstall EasyShapes</Title>
+    <Publisher>EasyScience</Publisher>
+    <MaintenanceToolName>Uninstall EasyShapes</MaintenanceToolName>
+    <InstallerApplicationIcon>../../../src/easyshapes_app/Gui/Resources/Logos/App</InstallerApplicationIcon>
+</Installer>
