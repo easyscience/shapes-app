@@ -21,13 +21,22 @@ based on Qt and QML.
 
 ## License
 
-**EasyShapes** application is released under the
+The source code of **EasyShapes** is licensed under the
 [BSD 3-Clause License](https://raw.githubusercontent.com/easyscience/shapes-app/master/LICENSE).
+The packaged application is distributed under the
+[GNU General Public License version 3](https://raw.githubusercontent.com/easyscience/shapes-app/master/COPYING).
 
 ## Releases
 
-The latest version of the **EasyShapes** application is
-[{{ vars.release_version }}](https://github.com/easyscience/shapes-app/releases/latest).
+{% set app_version = (vars.docs_version or 'dev').split('.post')[0] %}
+{% if app_version == 'dev' %}
+This documentation describes the development version of the
+**EasyShapes** application.
+{% else %}
+This documentation describes the **EasyShapes** application
+[v{{ app_version }}](https://github.com/easyscience/shapes-app/releases/tag/v{{
+app_version }}).
+{% endif %}
 
 For a complete list of new features, bug fixes, and improvements, see
 the

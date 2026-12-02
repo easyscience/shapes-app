@@ -1,0 +1,55 @@
+// SPDX-FileCopyrightText: 2026 EasyScience contributors <https://github.com/easyscience>
+// SPDX-License-Identifier: BSD-3-Clause
+
+function Component() {
+    if (installer.isInstaller()) {
+        component.loaded.connect(this, Component.prototype.loaded);
+        if (systemInfo.kernelType === "darwin")
+            installer.installationFinished.connect(clearQuarantine);
+    }
+}
+
+// macOS may refuse to start an installed app that still carries the download mark
+function clearQuarantine() {
+    installer.execute("/usr/bin/xattr",
+        ["-r", "-d", "com.apple.quarantine", installer.value("TargetDir")]);
+}
+
+Component.prototype.loaded = function () {
+    if (systemInfo.kernelType === "winnt") {
+        installer.addWizardPage(component, "ShortcutWidget", QInstaller.StartMenuSelection);
+    } else if (systemInfo.kernelType === "linux") {
+        installer.addWizardPage(component, "SymlinkWidget", QInstaller.StartMenuSelection);
+    }
+}
+
+Component.prototype.createOperations = function () {
+    component.createOperations();
+    if (systemInfo.kernelType === "winnt") {
+        var page = component.userInterface("ShortcutWidget");
+        if (page && page.createDesktopShortcut.checked) {
+            component.addOperation("CreateShortcut", "@TargetDir@/easyshapes.exe",
+                "@DesktopDir@/EasyShapes.lnk");
+        }
+        if (page && page.createStartMenuShortcut.checked) {
+            component.addOperation("CreateShortcut", "@TargetDir@/easyshapes.exe",
+                "@StartMenuDir@/EasyShapes.lnk",
+                "workingDirectory=@TargetDir@");
+            component.addOperation("CreateShortcut", "@TargetDir@/@MaintenanceToolName@.exe",
+                "@StartMenuDir@/Uninstall EasyShapes.lnk", "--start-uninstaller",
+                "workingDirectory=@TargetDir@");
+        }
+    } else if (systemInfo.kernelType === "linux") {
+        var page = component.userInterface("SymlinkWidget");
+        if (page && page.createMenuEntry.checked) {
+            component.addOperation("CreateDesktopEntry",
+                "@HomeDir@/.local/share/applications/EasyShapes.desktop",
+                "Type=Application\nName=EasyShapes\nExec=@TargetDir@/easyshapes\n" +
+                "Icon=@TargetDir@/_internal/Gui/Resources/Logos/App.png\nCategories=Science;");
+        }
+        if (page && page.createUserLink.checked) {
+            component.addOperation("CreateLink", "@HomeDir@/.local/bin/easyshapes",
+                "@TargetDir@/easyshapes");
+        }
+    }
+}

@@ -7,9 +7,81 @@ icon: material/cog-box
 **EasyShapes** is a cross-platform desktop application for Windows,
 macOS, and Linux, compatible with **Python 3.11** through **3.13**.
 
-To install and set up EasyShapes, we recommend using
-[**Pixi**](https://pixi.prefix.dev), a modern package manager for
-Windows, macOS, and Linux.
+There are two ways to install EasyShapes: the packaged application,
+which needs nothing else, or the source code with
+[**Pixi**](https://pixi.prefix.dev).
+
+## Installing the application <small>recommended</small> { #installing-the-application data-toc-label="Installing the application" }
+
+{% set app_version = (vars.docs_version or 'dev').split('.post')[0] %}
+{% if app_version == 'dev' %}
+This page describes the development version, which has no packaged
+application. Download the latest release from the
+[GitHub Releases page](https://github.com/easyscience/shapes-app/releases).
+{% else %}
+#### Downloading the installer
+
+- Windows (64-bit):
+  [EasyShapes-{{ app_version }}-windows-x86_64.exe](https://github.com/easyscience/shapes-app/releases/download/v{{
+  app_version }}/EasyShapes-{{ app_version }}-windows-x86_64.exe)
+- macOS 14 or newer on Apple Silicon:
+  [EasyShapes-{{ app_version }}-macos-arm64.dmg](https://github.com/easyscience/shapes-app/releases/download/v{{
+  app_version }}/EasyShapes-{{ app_version }}-macos-arm64.dmg)
+- Linux (x86-64, glibc 2.35 or newer, e.g. Ubuntu 22.04+):
+  [EasyShapes-{{ app_version }}-linux-x86_64.zip](https://github.com/easyscience/shapes-app/releases/download/v{{
+  app_version }}/EasyShapes-{{ app_version }}-linux-x86_64.zip)
+
+Then start the installer:
+
+- Windows: run the `.exe`. If Windows shows "Windows protected your PC",
+  select **More info**, then **Run anyway**.
+- macOS: open the `.dmg`, then the installer inside it.
+- Linux: unzip the `.zip`, then run the `.run` file inside it.
+  Installing into `/opt` asks for your password.
+
+#### Installing from a terminal
+
+One line downloads the installer for your system and starts it.
+
+<!-- prettier-ignore-start -->
+
+=== ":fontawesome-brands-apple: macOS"
+
+    ```txt
+    curl -LsSf https://github.com/easyscience/shapes-app/releases/download/v{{ app_version }}/install.sh | sh
+    ```
+
+=== ":fontawesome-brands-linux: Linux"
+
+    If `unzip` is missing, install it first:
+
+    ```txt
+    sudo apt install unzip
+    ```
+
+    Then:
+
+    ```txt
+    curl -LsSf https://github.com/easyscience/shapes-app/releases/download/v{{ app_version }}/install.sh | sh
+    ```
+
+=== ":fontawesome-brands-windows: Windows"
+
+    ```txt
+    powershell -ExecutionPolicy ByPass -c "irm https://github.com/easyscience/shapes-app/releases/download/v{{ app_version }}/install.ps1 | iex"
+    ```
+
+<!-- prettier-ignore-end -->
+
+#### Updating and uninstalling
+
+- To update, uninstall the earlier version first. The installer doesn't
+  install over an existing installation.
+- To uninstall, run **Uninstall EasyShapes**: in the Start menu on
+  Windows, or in the installation folder on macOS and Linux.
+{% endif %}
+
+## Installing with Pixi { #installing-with-pixi data-toc-label="Installing with Pixi" }
 
 ??? note "Main benefits of using Pixi"
 
@@ -21,12 +93,6 @@ Windows, macOS, and Linux.
       project, preventing conflicts between different package versions.
     - **PyPI and Conda support**: Pixi can install packages from both PyPI and
       Conda repositories, providing access to a wide range of libraries.
-
-A packaged application, which needs no Pixi, will be available on the
-[GitHub Releases page](https://github.com/easyscience/shapes-app/releases)
-later.
-
-## Installing with Pixi <small>recommended</small> { #installing-with-pixi data-toc-label="Installing with Pixi" }
 
 This section describes the simplest way to set up EasyShapes using
 **Pixi**.

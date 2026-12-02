@@ -122,6 +122,15 @@ if __name__ == '__main__':
         )
     )
 
+    smoke_errors = []
+    if '--smoke-test' in sys.argv:
+
+        def note_error(*error):
+            """Note the error for the exit code, and print it."""
+            smoke_errors.append(error)
+            sys.__excepthook__(*error)
+
+        sys.excepthook = note_error
     engine.load(CURRENT_DIR / 'main.qml')
     console.debug('Main QML component loaded')
 
@@ -132,7 +141,7 @@ if __name__ == '__main__':
     if not engine.rootObjects():
         sys.exit(-1)
     if '--smoke-test' in sys.argv:
-        QTimer.singleShot(5000, app.quit)
+        QTimer.singleShot(5000, lambda: app.exit(1 if smoke_errors else 0))
     exit_code = app.exec()
     # The window goes before the backend singleton: the other way
     # round, on Python's exit, QML bindings read a deleted backend

@@ -1,0 +1,4 @@
+Qt for Python (PySide6) and Shiboken are licensed under the GNU Lesser
+General Public License version 3, whose text is in ../COPYING.LESSER.
+Some Qt modules they contain are licensed under the GNU General Public
+License version 3 only, whose text is in ../COPYING.

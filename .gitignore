@@ -12,6 +12,7 @@ src/easyshapes_app/_version.py
 dist/
 build/
 *.spec
+!easyshapes.spec
 
 # MkDocs
 docs/site/
