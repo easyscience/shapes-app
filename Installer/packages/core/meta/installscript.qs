@@ -4,7 +4,15 @@
 function Component() {
     if (installer.isInstaller()) {
         component.loaded.connect(this, Component.prototype.loaded);
+        if (systemInfo.kernelType === "darwin")
+            installer.installationFinished.connect(clearQuarantine);
     }
+}
+
+// macOS may refuse to start an installed app that still carries the download mark
+function clearQuarantine() {
+    installer.execute("/usr/bin/xattr",
+        ["-r", "-d", "com.apple.quarantine", installer.value("TargetDir")]);
 }
 
 Component.prototype.loaded = function () {
