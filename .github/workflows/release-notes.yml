@@ -391,6 +391,14 @@ jobs:
           merge-multiple: true
           path: installers
 
+      - name: Write the version into the install scripts
+        env:
+          TAG: ${{ needs.draft-release-notes.outputs.tag_name }}
+        run: |
+          for script in install.sh install.ps1; do
+            sed "s/@VERSION@/${TAG#v}/" "Installer/$script" > "installers/$script"
+          done
+
       - name: Setup easyscience[bot]
         id: bot
         uses: ./.github/actions/setup-easyscience-bot
