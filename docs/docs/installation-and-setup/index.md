@@ -37,7 +37,7 @@ Then start the installer:
   select **More info**, then **Run anyway**.
 - macOS: open the `.dmg`, then the installer inside it.
 - Linux: unzip the `.zip`, then run the `.run` file inside it.
-  Installing into `/opt` asks for your password.
+  It installs into `~/EasyShapes` in your home folder.
 
 #### Installing from a terminal
 
@@ -71,14 +71,17 @@ One line downloads the installer for your system and starts it.
     powershell -ExecutionPolicy ByPass -c "irm https://github.com/easyscience/shapes-app/releases/download/v{{ app_version }}/install.ps1 | iex"
     ```
 
+    Antivirus software on managed computers may block this line. Then
+    download the installer above instead.
+
 <!-- prettier-ignore-end -->
 
 #### Updating and uninstalling
 
 - To update, uninstall the earlier version first. The installer doesn't
   install over an existing installation.
-- To uninstall, run **Uninstall EasyShapes**: in the Start menu on
-  Windows, or in the installation folder on macOS and Linux.
+- To uninstall on Windows, use **Settings** › **Apps**. On macOS and
+  Linux, run **Uninstall EasyShapes** in the installation folder.
 {% endif %}
 
 ## Installing with Pixi { #installing-with-pixi data-toc-label="Installing with Pixi" }
