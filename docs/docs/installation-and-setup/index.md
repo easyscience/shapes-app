@@ -22,16 +22,19 @@ application. Download the latest release from the
 #### Downloading the installer
 
 - Windows (64-bit):
-  [EasyShapes-{{ app_version }}-windows-x86_64.exe](https://github.com/easyscience/shapes-app/releases/download/v{{ app_version }}/EasyShapes-{{ app_version }}-windows-x86_64.exe)
+  [EasyShapes-{{ app_version }}-windows-x86_64.exe](https://github.com/easyscience/shapes-app/releases/download/v{{
+  app_version }}/EasyShapes-{{ app_version }}-windows-x86_64.exe)
 - macOS 14 or newer on Apple Silicon:
-  [EasyShapes-{{ app_version }}-macos-arm64.dmg](https://github.com/easyscience/shapes-app/releases/download/v{{ app_version }}/EasyShapes-{{ app_version }}-macos-arm64.dmg)
+  [EasyShapes-{{ app_version }}-macos-arm64.dmg](https://github.com/easyscience/shapes-app/releases/download/v{{
+  app_version }}/EasyShapes-{{ app_version }}-macos-arm64.dmg)
 - Linux (x86-64, glibc 2.35 or newer, e.g. Ubuntu 22.04+):
-  [EasyShapes-{{ app_version }}-linux-x86_64.zip](https://github.com/easyscience/shapes-app/releases/download/v{{ app_version }}/EasyShapes-{{ app_version }}-linux-x86_64.zip)
+  [EasyShapes-{{ app_version }}-linux-x86_64.zip](https://github.com/easyscience/shapes-app/releases/download/v{{
+  app_version }}/EasyShapes-{{ app_version }}-linux-x86_64.zip)
 
 Then start the installer:
 
-- Windows: run the `.exe`. If Windows shows "Windows protected your
-  PC", select **More info**, then **Run anyway**.
+- Windows: run the `.exe`. If Windows shows "Windows protected your PC",
+  select **More info**, then **Run anyway**.
 - macOS: open the `.dmg`, then the installer inside it.
 - Linux: unzip the `.zip`, then run the `.run` file inside it.
   Installing into `/opt` asks for your password.
@@ -72,8 +75,8 @@ One line downloads the installer for your system and starts it.
 
 #### Updating and uninstalling
 
-- To update, uninstall the earlier version first. The installer
-  doesn't install over an existing installation.
+- To update, uninstall the earlier version first. The installer doesn't
+  install over an existing installation.
 - To uninstall, run **Uninstall EasyShapes**: in the Start menu on
   Windows, or in the installation folder on macOS and Linux.
 {% endif %}

@@ -34,7 +34,8 @@ This documentation describes the development version of the
 **EasyShapes** application.
 {% else %}
 This documentation describes the **EasyShapes** application
-[v{{ app_version }}](https://github.com/easyscience/shapes-app/releases/tag/v{{ app_version }}).
+[v{{ app_version }}](https://github.com/easyscience/shapes-app/releases/tag/v{{
+app_version }}).
 {% endif %}
 
 For a complete list of new features, bug fixes, and improvements, see
