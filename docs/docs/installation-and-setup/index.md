@@ -36,8 +36,8 @@ Then start the installer:
 - Windows: run the `.exe`. If Windows shows "Windows protected your PC",
   select **More info**, then **Run anyway**.
 - macOS: open the `.dmg`, then the installer inside it.
-- Linux: unzip the `.zip`, then run the `.run` file inside it.
-  It installs into `~/EasyShapes` in your home folder.
+- Linux: unzip the `.zip`, then run the `.run` file inside it. It
+  installs into `~/EasyShapes` in your home folder.
 
 #### Installing from a terminal
 

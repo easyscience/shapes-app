@@ -140,10 +140,14 @@ jobs:
       - name: Sign the app
         if: github.ref == 'refs/heads/master'
         env: &keylocker
-          SM_HOST: ${{ secrets.CODESIGN_WIN_KEYLOCKER_HOST || vars.CODESIGN_WIN_KEYLOCKER_HOST }}
+          SM_HOST:
+            ${{ secrets.CODESIGN_WIN_KEYLOCKER_HOST || vars.CODESIGN_WIN_KEYLOCKER_HOST
+            }}
           SM_API_KEY: ${{ secrets.CODESIGN_WIN_KEYLOCKER_API_KEY }}
           SM_CLIENT_CERT_PASSWORD: ${{ secrets.CODESIGN_WIN_CERT_P12_PASSWORD }}
-          KEYPAIR_ALIAS: ${{ secrets.CODESIGN_WIN_KEYLOCKER_KEYPAIR_ALIAS || vars.CODESIGN_WIN_KEYLOCKER_KEYPAIR_ALIAS }}
+          KEYPAIR_ALIAS:
+            ${{ secrets.CODESIGN_WIN_KEYLOCKER_KEYPAIR_ALIAS ||
+            vars.CODESIGN_WIN_KEYLOCKER_KEYPAIR_ALIAS }}
           MSYS_NO_PATHCONV: '1'
         run: |
           smctl sign --simple --input dist/easyshapes/easyshapes.exe \
