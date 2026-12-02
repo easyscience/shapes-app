@@ -262,7 +262,11 @@ jobs:
           notarize() {
             xcrun notarytool submit "$1" --wait --output-format json --apple-id "$NOTARY_APPLE_ID" \
               --password "$NOTARY_PASSWORD" --team-id "$NOTARY_TEAM_ID" > notary.json
-            [ "$(jq -r .status notary.json)" = Accepted ] || { cat notary.json; exit 1; }
+            [ "$(jq -r .status notary.json)" = Accepted ] && return
+            cat notary.json
+            xcrun notarytool log "$(jq -r .id notary.json)" --apple-id "$NOTARY_APPLE_ID" \
+              --password "$NOTARY_PASSWORD" --team-id "$NOTARY_TEAM_ID"
+            exit 1
           }
           seal_app() {
             if [ "$SIGN" = true ]; then
