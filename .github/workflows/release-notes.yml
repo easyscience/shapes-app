@@ -242,7 +242,29 @@ jobs:
 
       - name: Make the installer
         id: installer
+        env:
+          SIGN: ${{ github.ref == 'refs/heads/master' }}
+          IDENTITY: ${{ github.ref == 'refs/heads/master' && secrets.CODESIGN_MAC_IDENTITY || '' }}
+          NOTARY_APPLE_ID: ${{ github.ref == 'refs/heads/master' && secrets.CODESIGN_MAC_NOTARY_APPLE_ID || '' }}
+          NOTARY_PASSWORD: ${{ github.ref == 'refs/heads/master' && secrets.CODESIGN_MAC_NOTARY_PASSWORD || '' }}
+          NOTARY_TEAM_ID: ${{ github.ref == 'refs/heads/master' && secrets.CODESIGN_MAC_TEAM_ID || '' }}
         run: |
+          notarize() {
+            xcrun notarytool submit "$1" --wait --output-format json --apple-id "$NOTARY_APPLE_ID" \
+              --password "$NOTARY_PASSWORD" --team-id "$NOTARY_TEAM_ID" > notary.json
+            [ "$(jq -r .status notary.json)" = Accepted ] || { cat notary.json; exit 1; }
+          }
+          seal_app() {
+            if [ "$SIGN" = true ]; then
+              codesign --force --deep --options runtime --timestamp --sign "$IDENTITY" "$1"
+              ditto -c -k --sequesterRsrc --keepParent "$1" notarize.zip
+              notarize notarize.zip
+              xcrun stapler staple "$1"
+              spctl --assess --type execute --verbose=4 "$1"
+            else
+              codesign --force --deep --sign - "$1"
+            fi
+          }
           read -r version date < <(pixi run python -c \
             "exec(open('src/easyshapes_app/_version.py').read()); print(version, date)")
           sed -i '' "s|<Version>0.0.0</Version>|<Version>${version%%+*}</Version>|" \
@@ -254,7 +276,7 @@ jobs:
           cp -R dist/easyshapes/licenses Installer/packages/core/data/
           mkdir uninstaller
           (cd uninstaller && ../ifw/bin/binarycreator --mt -c ../Installer/macos/uninstaller/config.xml)
-          codesign --force --sign - "uninstaller/Uninstall EasyShapes.app"
+          seal_app "uninstaller/Uninstall EasyShapes.app"
           cp -R Installer/macos/packages/. Installer/packages/
           mkdir -p Installer/packages/maintenancetool/data/maintenancetool
           ditto "uninstaller/Uninstall EasyShapes.app" \
@@ -262,7 +284,16 @@ jobs:
           name="EasyShapes-$version-macos-arm64"
           ifw/bin/binarycreator --offline-only \
             -c Installer/config/config.xml -p Installer/packages "$name.app"
-          hdiutil create -volname EasyShapes -srcfolder "$name.app" -ov -format UDZO "$name.dmg"
+          seal_app "$name.app"
+          mkdir image
+          ditto "$name.app" "image/$name.app"
+          hdiutil create -volname EasyShapes -srcfolder image -ov -format UDZO "$name.dmg"
+          if [ "$SIGN" = true ]; then
+            codesign --force --timestamp --sign "$IDENTITY" "$name.dmg"
+            notarize "$name.dmg"
+            xcrun stapler staple "$name.dmg"
+            spctl --assess --type open --context context:primary-signature --verbose=4 "$name.dmg"
+          fi
           echo "name=$name.dmg" >> "$GITHUB_OUTPUT"
 
       - name: Upload the installer
