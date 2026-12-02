@@ -228,7 +228,7 @@ jobs:
       - name: Build the app and copy its licences
         env:
           CODESIGN_MAC_IDENTITY:
-            ${{ github.ref == 'refs/heads/master' && secrets.CODESIGN_MAC_IDENTITY || ''
+            ${{ github.ref == 'refs/heads/master' && vars.CODESIGN_MAC_IDENTITY || ''
             }}
           PYINSTALLER_STRICT_BUNDLE_CODESIGN_ERROR: '1'
         run: |
@@ -250,7 +250,7 @@ jobs:
         env:
           SIGN: ${{ github.ref == 'refs/heads/master' }}
           IDENTITY:
-            ${{ github.ref == 'refs/heads/master' && secrets.CODESIGN_MAC_IDENTITY || ''
+            ${{ github.ref == 'refs/heads/master' && vars.CODESIGN_MAC_IDENTITY || ''
             }}
           NOTARY_APPLE_ID:
             ${{ github.ref == 'refs/heads/master' &&
@@ -259,7 +259,7 @@ jobs:
             ${{ github.ref == 'refs/heads/master' &&
             secrets.CODESIGN_MAC_NOTARY_PASSWORD || '' }}
           NOTARY_TEAM_ID:
-            ${{ github.ref == 'refs/heads/master' && secrets.CODESIGN_MAC_TEAM_ID || ''
+            ${{ github.ref == 'refs/heads/master' && vars.CODESIGN_MAC_TEAM_ID || ''
             }}
         run: |
           notarize() {
