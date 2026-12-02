@@ -1,13 +1,37 @@
-#######################
-# ENVIRONMENT VARIABLES
-#######################
+###########
+# WORKSPACE
+###########
 
-# Platform-independent
+[workspace]
+# Use the same Pixi version locally and in CI.
+requires-pixi = '==0.84.1'
+
+# Supported platforms for the lock file (pixi.lock)
+platforms = [
+  'win-64',
+  # Set minimum supported version for glibc to be 2.35 to ensure packages
+  # like `crysfml` that only have wheels for glibc 2.35+
+  # (manylinux_2_35_x86_64) are used.
+  # libc = { family = 'glibc', version = '2.35' }
+  { platform = 'linux-64', glibc = '2.35' },
+  # Set minimum supported version for macOS to be 14.0 to ensure packages
+  # like `scipp` that only have wheels for macOS 14.0+ (macosx_14_0_arm64)
+  # are used instead of building from source. This is a workaround for
+  # Pixi, see https://github.com/prefix-dev/pixi/issues/5667
+  { platform = 'osx-arm64', macos = '14.0' },
+]
+
+# Channels for fetching packages
+channels = ['nodefaults', 'conda-forge']
+
+##########
+# FEATURES
+##########
+
+# Default features:
 
 [activation.env]
-PYTHONIOENCODING = "utf-8"
-
-# Platform-specific
+PYTHONIOENCODING = 'utf-8'
 
 # Ensures the main package is used from the source code during
 # development, even if main package is installed in editable mode
@@ -16,109 +40,102 @@ PYTHONIOENCODING = "utf-8"
 
 # Unix/macOS
 [target.unix.activation.env]
-PYTHONPATH = "${PIXI_PROJECT_ROOT}/src${PYTHONPATH:+:${PYTHONPATH}}"
-PATH = "$HOME/Qt/6.9.1/macos/bin${PATH:+:${PATH}}"
+PYTHONPATH = '${PIXI_PROJECT_ROOT}/src${PYTHONPATH:+:${PYTHONPATH}}'
+PATH = '$HOME/Qt/6.9.1/macos/bin${PATH:+:${PATH}}'
 
 # Windows
 [target.win.activation.env]
-PYTHONPATH = "${PIXI_PROJECT_ROOT}/src;%PYTHONPATH%"
+PYTHONPATH = '${PIXI_PROJECT_ROOT}/src;%PYTHONPATH%'
 
-###########
-# WORKSPACE
-###########
+# Non-default features:
 
-[workspace]
-
-# Supported platforms for the lock file (pixi.lock)
-platforms = ['win-64', 'linux-64', 'osx-64', 'osx-arm64']
-
-# Channels for fetching packages
-channels = ['conda-forge']
-
-##########
-# FEATURES
-##########
-
-# Default feature configuration
-
-[dependencies]
-nodejs = '*' # Required for Prettier (non-Python formatting)
-gsl = '*'    # GNU Scientific Library; required for pdffit2.
-
-[pypi-dependencies] # == [feature.default.pypi-dependencies]
-pip = '*'                                                          # Native package installer
-easyshapes_app = { path = ".", editable = true, extras = ['dev'] }
-
-# Specific features: Set specific Python versions
+# Set specific Python versions to be used in CI testing.
 
 [feature.py-max.dependencies]
 python = '3.13.*'
+
+# Development dependencies for local development and testing with
+# editable installations.
+
+[feature.dev.dependencies]
+nodejs = '*'                 # Required for Prettier (non-Python formatting)
+jupyterlab = '*'             # Jupyter notebooks
+ipython = '*'                # Interactive Python shell
+pixi-kernel = '*'            # Pixi Jupyter kernel
+charset-normalizer = '<3.5'  # 3.5.2 conda-forge build fails on import (win-64); drop when fixed
+
+[feature.dev.pypi-dependencies]
+pip = '*'
+easyshapes_app = { path = '.', editable = true, extras = ['dev'] }
+# shortcut: 6.12.0 QtGraphs GraphsView segfaults on Windows (any GraphsView), lift once a 6.12.x fixes it
+pyside6-addons = '~=6.11.3'
 
 ##############
 # ENVIRONMENTS
 ##############
 
 [environments]
-
 # The `default` feature is always included in all environments.
 # Additional features can be specified per environment.
 
-# The `default` environment is always created and includes the `default` feature.
-# It does not need to be specified explicitly unless non-default features are included.
-default = { features = ['default', 'py-max'] }
+# The `default` environment is developer-oriented for local development
+# and testing with editable installation of the current package.
+default = { features = ['py-max', 'dev'] }
 
 #######
 # TASKS
 #######
 
 [tasks]
-
+##################
 # 🧪 Testing Tasks
+##################
+
 unit-tests = 'python -m pytest tests/unit/ --color=yes -v'
+functional-tests = 'python -m pytest tests/functional/ --color=yes -v'
 integration-tests = 'python -m pytest tests/integration/ --color=yes -n auto -v'
-notebook-tests = 'python -m pytest --nbmake docs/docs/tutorials/ --nbmake-timeout=600 --color=yes -n auto -v'
-script-tests = 'python -m pytest tools/test_scripts.py --color=yes -n auto -v'
+notebook-tests = 'python -m pytest --nbmake docs/docs/tutorials/ --nbmake-timeout=1200 --color=yes -n auto -v'
 
 test = { depends-on = ['unit-tests'] }
 
+###########
 # ✔️ Checks
+###########
+
 pyproject-check = 'python -m validate_pyproject pyproject.toml'
-py-lint-check-pre = "python -m ruff check"
-py-lint-check = 'pixi run py-lint-check-pre .'
-py-format-check-pre = "python -m ruff format --check"
-py-format-check = "pixi run py-format-check-pre ."
-nonpy-format-check-pre = "npx prettier --list-different --config=prettierrc.toml"
-nonpy-format-check-modified = "pixi run nonpy-format-check-pre $(git diff --diff-filter=d --name-only HEAD | grep -E '\\.(json|ya?ml|toml|md|css|html)$' || echo .)"
-nonpy-format-check = "pixi run nonpy-format-check-pre ."
-notebook-format-check = 'nbqa ruff docs/docs/tutorials/'
-docs-format-check = 'docformatter src/ docs/docs/tutorials/ --check'
+docstring-lint-check = 'pydoclint --quiet src/'
+notebook-lint-check = 'nbqa ruff docs/docs/tutorials/'
+py-lint-check = 'ruff check src/ tests/ docs/docs/tutorials/'
+py-format-check = 'ruff format --check src/ tests/ docs/docs/tutorials/'
+nonpy-format-check = 'npx prettier --list-different --config=prettierrc.toml --ignore-unknown .'
 
-check = { depends-on = [
-  'docs-format-check',
-  'py-format-check',
-  'py-lint-check',
-  'nonpy-format-check-modified',
-] }
+check = 'pre-commit run --hook-stage manual --all-files'
 
+##########
 # 🛠️ Fixes
-py-lint-fix = 'pixi run py-lint-check --fix'
-#py-format-fix = "python -m ruff format $(git diff --cached --name-only -- '*.py')"
-py-format-fix = "python -m ruff format"
-nonpy-format-fix = 'pixi run nonpy-format-check --write'
-nonpy-format-fix-modified = "pixi run nonpy-format-check-modified --write"
-notebook-format-fix = 'pixi run notebook-format-check --fix'
-docs-format-fix = 'docformatter src/ docs/docs/tutorials/ --in-place'
-success-message-fix = 'echo "✅ All code auto-formatting steps have been applied."'
+##########
+
+docstring-transform = 'pixi run docstripy src/ -s=numpy -w'
+docstring-format-fix = 'format-docstring src/ tests/'
+notebook-lint-fix = 'nbqa ruff --fix docs/docs/tutorials/'
+py-lint-fix = 'ruff check --fix src/ tests/ docs/docs/tutorials/'
+py-lint-fix-unsafe = 'ruff check --fix --unsafe-fixes src/ tests/ docs/docs/tutorials/'
+py-format-fix = 'ruff format src/ tests/ docs/docs/tutorials/'
+nonpy-format-fix = 'npx prettier --write --list-different --config=prettierrc.toml --ignore-unknown .'
+success-message = 'echo "✅ All auto-formatting steps completed successfully!"'
 
 fix = { depends-on = [
+  'docstring-format-fix',
   'py-format-fix',
-  'docs-format-fix',
   'py-lint-fix',
   'nonpy-format-fix',
-  'success-message-fix',
+  'success-message',
 ] }
 
+####################
 # 🧮 Code Complexity
+####################
+
 complexity-check = 'radon cc -s src/'
 complexity-check-json = 'radon cc -s -j src/'
 maintainability-check = 'radon mi src/'
@@ -126,8 +143,12 @@ maintainability-check-json = 'radon mi -j src/'
 raw-metrics = 'radon raw -s src/'
 raw-metrics-json = 'radon raw -s -j src/'
 
+#############
 # 📊 Coverage
+#############
+
 unit-tests-coverage = 'pixi run unit-tests --cov=src/easyshapes_app --cov-report=term-missing'
+functional-tests-coverage = 'pixi run functional-tests --cov=src/easyshapes_app --cov-report=term-missing'
 integration-tests-coverage = 'pixi run integration-tests --cov=src/easyshapes_app --cov-report=term-missing'
 docstring-coverage = 'interrogate -c pyproject.toml src/easyshapes_app'
 
@@ -137,54 +158,51 @@ cov = { depends-on = [
   'integration-tests-coverage',
 ] }
 
+########################
 # 📓 Notebook Management
+########################
+
 notebook-convert = 'jupytext docs/docs/tutorials/*.py --from py:percent --to ipynb'
-notebook-strip = 'nbstripout docs/docs/tutorials/*.ipynb'
-notebook-tweak = 'python tools/tweak_notebooks.py tutorials/'
-notebook-exec = 'python -m pytest --nbmake docs/docs/tutorials/ --nbmake-timeout=600 --overwrite --color=yes -n auto -v'
+notebook-strip = 'nbstripout docs/docs/tutorials/**/*.ipynb'
+notebook-prepare-docs = 'python tools/prepare_notebooks_for_docs.py docs/docs/tutorials/'
+notebook-exec = 'python -m pytest --nbmake docs/docs/tutorials/ --nbmake-timeout=1200 --overwrite --color=yes -n auto -v'
+# Prepare downloads and the executed notebooks Mike reads when rebuilding the site.
+notebook-prepare-colab = 'python tools/prepare_notebooks_for_colab.py docs/site/ docs/docs/tutorials/'
 
 notebook-prepare = { depends-on = [
-  ###'notebook-convert',
+  # 'notebook-convert',
   'notebook-strip',
-  ###'notebook-tweak',
+  'notebook-prepare-docs',
 ] }
 
+########################
 # 📚 Documentation Tasks
-docs-vars = "JUPYTER_PLATFORM_DIRS=1 PYTHONWARNINGS='ignore::RuntimeWarning'"
-docs-pre = "pixi run docs-vars python -m mkdocs"
-docs-serve = "pixi run docs-pre serve -f docs/mkdocs.yml"
-docs-serve-dirty = "pixi run docs-serve --dirty"
-docs-build = "pixi run docs-pre build -f docs/mkdocs.yml"
-docs-build-local = "pixi run docs-build --no-directory-urls"
+########################
 
-docs-deploy-pre = 'mike deploy -F docs/mkdocs.yml --push --branch gh-pages --update-aliases --alias-type redirect'
+docs-vars = "JUPYTER_PLATFORM_DIRS=1 PYTHONWARNINGS='ignore::RuntimeWarning'"
+docs-pre = 'pixi run docs-vars python -m mkdocs'
+docs-serve = 'pixi run docs-pre serve -f docs/mkdocs.yml'
+docs-serve-dirty = 'pixi run docs-serve --dirty'
+docs-build = 'pixi run docs-pre build -f docs/mkdocs.yml'
+docs-build-local = 'pixi run docs-build --no-directory-urls'
+docs-inventory-check = 'python -c "from pathlib import Path; p = Path(\"docs/site/objects.inv\"); raise SystemExit(0 if p.is_file() and p.stat().st_size > 0 else \"missing or empty docs/site/objects.inv\")"'
+
+docs-deploy-pre = 'mike deploy -F docs/mkdocs.yml --push --branch gh-pages --update-aliases --alias-type copy'
 docs-set-default-pre = 'mike set-default -F docs/mkdocs.yml --push --branch gh-pages'
 
-docs-update-assets = 'pixi run python tools/update_docs_assets.py'
+docs-update-assets = 'python tools/update_docs_assets.py'
 
+##############################
 # 📦 Template Management Tasks
-copier-copy = "pixi run copier copy gh:easyscience/templates . --data-file ../shapes/.copier-answers.yml --data template_type=app"
-copier-recopy = "pixi run copier recopy --data-file ../shapes/.copier-answers.yml --data template_type=app"
-copier-update = "pixi run copier update --data-file ../shapes/.copier-answers.yml --data template_type=app"
+##############################
 
-# 🚀 Development & Build Tasks
-freeze = 'pixi run pyinstaller src/easyshapes_app/main.py --name=easyshapes --log-level WARN --noconfirm --clean --windowed --onedir --add-data=src/easyshapes_app:. --collect-all EasyApp'
+copier-copy = 'copier copy gh:easyscience/templates . --data-file ../shapes/.copier-answers.yml --data template_type=app'
+copier-recopy = 'copier recopy --data-file ../shapes/.copier-answers.yml --data template_type=app'
+copier-update = 'copier update --data-file ../shapes/.copier-answers.yml --data template_type=app'
 
-default-build = 'python -m build'
-dist-build = 'python -m build --wheel --outdir dist'
-
-npm-config = 'npm config set registry https://registry.npmjs.org/'
-prettier-install = 'npm install --no-save --no-audit --no-fund prettier prettier-plugin-toml'
-
-clean-pycache = "find . -type d -name '__pycache__' -prune -exec rm -rf '{}' +"
-spdx-update = 'python tools/update_spdx.py'
-
-# Run like a real commit: staged files only (almost)
-pre-commit-check = 'pre-commit run --hook-stage pre-commit'
-# CI check: lint/format everything
-pre-commit-check-all = 'pre-commit run --all-files --hook-stage pre-commit'
-# Pre-push check: lint/format everything
-pre-push-check = 'pre-commit run --all-files --hook-stage pre-push'
+#####################
+# 🪝 Pre-commit Hooks
+#####################
 
 pre-commit-clean = 'pre-commit clean'
 pre-commit-install = 'pre-commit install --hook-type pre-commit --hook-type pre-push --overwrite'
@@ -195,12 +213,64 @@ pre-commit-setup = { depends-on = [
   'pre-commit-install',
 ] }
 
+#################
+# 🐙️ GitHub Tasks
+#################
+
+repo-wiki = 'gh api -X PATCH repos/easyscience/shapes-app -f has_wiki=false'
+repo-discussions = 'gh api -X PATCH repos/easyscience/shapes-app -f has_discussions=true'
+repo-description = "gh api -X PATCH repos/easyscience/shapes-app -f description='Constructing and simulating molecular systems'"
+repo-homepage = "gh api -X PATCH repos/easyscience/shapes-app -f homepage='https://easyscience.github.io/shapes-app'"
+repo-config = { depends-on = [
+  'repo-wiki',
+  'repo-discussions',
+  'repo-description',
+  'repo-homepage',
+] }
+
+master-protection = 'gh api -X POST repos/easyscience/shapes-app/rulesets --input .github/configs/rulesets-master.json'
+develop-protection = 'gh api -X POST repos/easyscience/shapes-app/rulesets --input .github/configs/rulesets-develop.json'
+gh-pages-protection = 'gh api -X POST repos/easyscience/shapes-app/rulesets --input .github/configs/rulesets-gh-pages.json'
+branch-protection = { depends-on = [
+  'master-protection',
+  'develop-protection',
+  'gh-pages-protection',
+] }
+
+pages-deployment = 'gh api -X POST repos/easyscience/shapes-app/pages --input .github/configs/pages-deployment.json'
+
+github-labels = 'python tools/update_github_labels.py'
+
+#########################
+# ⚖️ SPDX License Headers
+#########################
+
+license-remove = 'python tools/license_headers.py remove src/ tests/ --exclude-from-pyproject-toml tool.ruff.exclude'
+license-add = 'python tools/license_headers.py add src/ tests/ --exclude-from-pyproject-toml tool.ruff.exclude'
+license-check = 'python tools/license_headers.py check src/ tests/ --exclude-from-pyproject-toml tool.ruff.exclude'
+
+####################################
+# 🚀 Other Development & Build Tasks
+####################################
+freeze = 'pyinstaller easyshapes.spec --log-level WARN --noconfirm --clean'
+freeze-licenses = 'python tools/collect_licenses.py'
+
+default-build = 'python -m build'
+dist-build = 'python -m build --wheel --outdir dist'
+
+npm-config = 'npm config set registry https://registry.npmjs.org/'
+prettier-install = 'npm install --no-save --no-audit --no-fund prettier@3.9.9 prettier-plugin-toml@3.0.2'
+
+clean-pycache = "find . -type d -name '__pycache__' -prune -exec rm -rf '{}' +"
+
 post-install = { depends-on = [
   'npm-config',
   'prettier-install',
-  'pre-commit-setup',
+  # 'pre-commit-setup',
 ] }
 
+##########################
 # 🔗 Main Package Shortcut
+##########################
 easyshapes-py = 'python src/easyshapes_app/main.py'
 easyshapes-qml = 'qml -I ../EasyApp/src/ -I src/easyshapes_app/ src/easyshapes_app/main.qml'

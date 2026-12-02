@@ -1,5 +1,5 @@
 name: 'Setup Pixi Environment'
-description: 'Sets up pixi with common configuration'
+description: 'Wrapper for prefix-dev/setup-pixi'
 inputs:
   environments:
     description: 'Pixi environments to setup'
@@ -33,8 +33,22 @@ inputs:
 runs:
   using: 'composite'
   steps:
-    - uses: prefix-dev/setup-pixi@v0.9.3
+    - name: Read required Pixi version
+      id: pixi-version
+      shell: bash
+      run: |
+        version=$(sed -nE \
+          "s/^requires-pixi[[:space:]]*=[[:space:]]*['\"]==([0-9]+\.[0-9]+\.[0-9]+)['\"].*$/\1/p" \
+          pixi.toml)
+        if [[ ! "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+          echo "::error::Set requires-pixi to an exact version in pixi.toml."
+          exit 1
+        fi
+        echo "version=v$version" >> "$GITHUB_OUTPUT"
+
+    - uses: prefix-dev/setup-pixi@v0.11.3
       with:
+        pixi-version: ${{ steps.pixi-version.outputs.version }}
         environments: ${{ inputs.environments }}
         activate-environment: ${{ inputs.activate-environment }}
         run-install: ${{ inputs.run-install }}
@@ -42,3 +56,10 @@ runs:
         frozen: ${{ inputs.frozen }}
         cache: ${{ inputs.cache }}
         post-cleanup: ${{ inputs.post-cleanup }}
+
+    # PySide6's QtGui (pulled in by QtTest) needs libEGL, which the
+    # Ubuntu runners lack
+    - name: Install Qt system libraries
+      if: runner.os == 'Linux'
+      shell: bash
+      run: sudo apt-get update && sudo apt-get install -y libegl1

@@ -1,0 +1,29 @@
+module MockQml
+
+singleton Project Project.qml
+singleton Library Library.qml
+singleton Config Config.qml
+singleton Error Error.qml
+singleton SampleModel SampleModel.qml
+singleton Components Components.qml
+singleton ComponentsFiles ComponentsFiles.qml
+singleton LibraryAssetsEditor LibraryAssetsEditor.qml
+singleton SmilesGenerator SmilesGenerator.qml
+singleton StructureView StructureView.qml
+singleton StageView StageView.qml
+Fractions Fractions.qml
+Residues Residues.qml
+singleton Layers Layers.qml
+singleton Lamellae Lamellae.qml
+singleton RingStructure RingStructure.qml
+singleton BallStructure BallStructure.qml
+singleton VesicleStructure VesicleStructure.qml
+singleton RodStructure RodStructure.qml
+singleton BilayerStructure BilayerStructure.qml
+singleton MonolayerStructure MonolayerStructure.qml
+singleton LatticeStructure LatticeStructure.qml
+singleton Buffer Buffer.qml
+singleton Equilibration Equilibration.qml
+singleton Scattering Scattering.qml
+AssetFiles AssetFiles.qml
+singleton Report Report.qml

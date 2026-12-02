@@ -2,11 +2,17 @@
 __pycache__/
 .venv/
 .coverage
+.pyc
+src/easyshapes_app/_version.py
+
+# Pixi
+.pixi/
 
 # PyInstaller
 dist/
 build/
 *.spec
+!easyshapes.spec
 
 # MkDocs
 docs/site/
@@ -19,16 +25,17 @@ node_modules/
 
 # QtCreator
 *.autosave
+.qtcreator/
+
+# QtCreator qmake
+*.pro.user
+*.pro.user.*
 
 # QtCreator Qml
 *.qmlproject.user
 *.qmlproject.user.*
-
-# QtCreator Python
 *.pyproject.user
 *.pyproject.user.*
-
-# QtCreator CMake
 CMakeLists.txt.user*
 
 # PyCharm
@@ -41,3 +48,8 @@ CMakeLists.txt.user*
 .DS_Store
 *.app
 *.dmg
+
+# Misc
+.cache/
+*.log
+*.zip

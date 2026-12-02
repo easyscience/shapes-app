@@ -10,17 +10,28 @@ on:
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
 jobs:
   draft-release-notes:
+    if: github.ref == 'refs/heads/master'
     permissions:
       # write permission is required to create a github release
       contents: write
 
     runs-on: ubuntu-latest
 
+    outputs:
+      tag_name: ${{ steps.draft.outputs.tag_name }}
+
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@v6
         with:
           fetch-depth: 0 # full history with tags to get the version number
 
@@ -61,11 +72,358 @@ jobs:
           GITHUB_TOKEN: ${{ steps.bot.outputs.token }}
 
       - name: Create GitHub draft release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           draft: true
           tag_name: ${{ steps.draft.outputs.tag_name }}
           name: ${{ steps.draft.outputs.release_name }}
           body: ${{ steps.draft.outputs.release_notes }}
+        env:
+          GITHUB_TOKEN: ${{ steps.bot.outputs.token }}
+
+      - name: Say that a docs-only release has no app files
+        if: contains(steps.draft.outputs.tag_name, '.post')
+        uses: softprops/action-gh-release@v3
+        with:
+          draft: true
+          tag_name: ${{ steps.draft.outputs.tag_name }}
+          append_body: true
+          body: 'Docs changes only. The app files are in the release before this one.'
+        env:
+          GITHUB_TOKEN: ${{ steps.bot.outputs.token }}
+
+  build-windows:
+    needs: draft-release-notes
+    if: >-
+      !cancelled() && needs.draft-release-notes.result != 'failure' &&
+      !contains(needs.draft-release-notes.outputs.tag_name, '.post')
+    runs-on: windows-2022
+    defaults:
+      run:
+        shell: bash
+    env:
+      IFW_URL: https://download.qt.io/online/qtsdkrepository/windows_x86/ifw/tools_ifw_411/qt.tools.ifw.411/4.11.0-0-202603231357ifw-win-x64.7z
+      IFW_SHA256: c47201c4f6a82a8b607daa245237f40831d78425e904edd1514b71fd17efefc1
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Tag the commit with the drafted version
+        if: needs.draft-release-notes.outputs.tag_name != ''
+        run: git tag "${{ needs.draft-release-notes.outputs.tag_name }}"
+
+      - name: Set up pixi
+        uses: ./.github/actions/setup-pixi
+
+      - name: Decode the KeyLocker client certificate
+        if: github.ref == 'refs/heads/master'
+        env:
+          P12_BASE64: ${{ secrets.CODESIGN_WIN_CERT_P12_BASE64 }}
+        run: |
+          echo "$P12_BASE64" | base64 --decode > "$RUNNER_TEMP/client.p12"
+          echo "SM_CLIENT_CERT_FILE=$(cygpath -w "$RUNNER_TEMP/client.p12")" >> "$GITHUB_ENV"
+
+      - name: Install the KeyLocker signing tool
+        if: github.ref == 'refs/heads/master'
+        uses: digicert/code-signing-software-trust-action@v1
+        with:
+          simple-signing-mode: true
+
+      - name: Build the app and copy its licences
+        run: |
+          pixi run freeze
+          pixi run freeze-licenses
+
+      - name: Sign the app
+        if: github.ref == 'refs/heads/master'
+        env: &keylocker
+          SM_HOST: ${{ secrets.CODESIGN_WIN_KEYLOCKER_HOST }}
+          SM_API_KEY: ${{ secrets.CODESIGN_WIN_KEYLOCKER_API_KEY }}
+          SM_CLIENT_CERT_PASSWORD: ${{ secrets.CODESIGN_WIN_CERT_P12_PASSWORD }}
+          KEYPAIR_ALIAS: ${{ secrets.CODESIGN_WIN_KEYLOCKER_KEYPAIR_ALIAS }}
+          MSYS_NO_PATHCONV: '1'
+        run: |
+          smctl sign --simple --input dist/easyshapes/easyshapes.exe \
+            --keypair-alias "$KEYPAIR_ALIAS" --exit-non-zero-on-fail --failfast
+          signtool=$(ls "/c/Program Files (x86)/Windows Kits/10/bin/"*/x64/signtool.exe | sort | tail -1)
+          "$signtool" verify /pa /v dist/easyshapes/easyshapes.exe
+
+      - name: Smoke test
+        timeout-minutes: 5
+        run: dist/easyshapes/easyshapes.exe --smoke-test
+
+      - name: Fetch QtIFW
+        run: |
+          curl -fsSL -o ifw.7z "$IFW_URL"
+          echo "$IFW_SHA256  ifw.7z" | sha256sum -c -
+          7z x ifw.7z -oifw > /dev/null
+
+      - name: Make the installer
+        id: installer
+        run: |
+          read -r version date < <(pixi run python -c \
+            "exec(open('src/easyshapes_app/_version.py').read()); print(version, date)")
+          sed -i "s|<Version>0.0.0</Version>|<Version>${version%%+*}</Version>|" \
+            Installer/config/config.xml Installer/packages/core/meta/package.xml
+          sed -i "s|<ReleaseDate>2000-01-01</ReleaseDate>|<ReleaseDate>$date</ReleaseDate>|" \
+            Installer/packages/core/meta/package.xml
+          cp COPYING Installer/packages/core/meta/
+          cp -r dist/easyshapes/. Installer/packages/core/data/
+          name="EasyShapes-$version-windows-x86_64.exe"
+          ifw/bin/binarycreator.exe --offline-only \
+            -c Installer/config/config.xml -p Installer/packages "$name"
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+
+      - name: Sign the installer
+        if: github.ref == 'refs/heads/master'
+        env: *keylocker
+        run: |
+          smctl sign --simple --input "${{ steps.installer.outputs.name }}" \
+            --keypair-alias "$KEYPAIR_ALIAS" --exit-non-zero-on-fail --failfast
+          signtool=$(ls "/c/Program Files (x86)/Windows Kits/10/bin/"*/x64/signtool.exe | sort | tail -1)
+          "$signtool" verify /pa /v "${{ steps.installer.outputs.name }}"
+
+      - name: Upload the installer
+        uses: ./.github/actions/upload-artifact
+        with:
+          name: installer-windows
+          path: ${{ steps.installer.outputs.name }}
+
+  build-macos:
+    needs: draft-release-notes
+    if: >-
+      !cancelled() && needs.draft-release-notes.result != 'failure' &&
+      !contains(needs.draft-release-notes.outputs.tag_name, '.post')
+    runs-on: macos-15
+    defaults:
+      run:
+        shell: bash
+    env:
+      IFW_URL: https://download.qt.io/online/qtsdkrepository/mac_x64/ifw/tools_ifw_411/qt.tools.ifw.411/4.11.0-0-202603311245ifw-mac-universal.7z
+      IFW_SHA256: 140397cb4776a00a8efb76e5b8a362f8e6adc9a213da7a074e81b9b912f0c8f3
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Tag the commit with the drafted version
+        if: needs.draft-release-notes.outputs.tag_name != ''
+        run: git tag "${{ needs.draft-release-notes.outputs.tag_name }}"
+
+      - name: Set up pixi
+        uses: ./.github/actions/setup-pixi
+
+      - name: Import the signing certificate
+        if: github.ref == 'refs/heads/master'
+        uses: apple-actions/import-codesign-certs@v7
+        with:
+          p12-file-base64: ${{ secrets.CODESIGN_MAC_CERT_P12_BASE64 }}
+          p12-password: ${{ secrets.CODESIGN_MAC_CERT_P12_PASSWORD }}
+
+      - name: Build the app and copy its licences
+        env:
+          CODESIGN_MAC_IDENTITY:
+            ${{ github.ref == 'refs/heads/master' && secrets.CODESIGN_MAC_IDENTITY || ''
+            }}
+          PYINSTALLER_STRICT_BUNDLE_CODESIGN_ERROR: '1'
+        run: |
+          pixi run freeze
+          pixi run freeze-licenses
+
+      - name: Smoke test
+        timeout-minutes: 5
+        run: dist/easyshapes.app/Contents/MacOS/easyshapes --smoke-test
+
+      - name: Fetch QtIFW
+        run: |
+          curl -fsSL -o ifw.7z "$IFW_URL"
+          echo "$IFW_SHA256  ifw.7z" | shasum -a 256 -c -
+          7z x ifw.7z -oifw > /dev/null
+
+      - name: Make the installer
+        id: installer
+        env:
+          SIGN: ${{ github.ref == 'refs/heads/master' }}
+          IDENTITY:
+            ${{ github.ref == 'refs/heads/master' && secrets.CODESIGN_MAC_IDENTITY || ''
+            }}
+          NOTARY_APPLE_ID:
+            ${{ github.ref == 'refs/heads/master' &&
+            secrets.CODESIGN_MAC_NOTARY_APPLE_ID || '' }}
+          NOTARY_PASSWORD:
+            ${{ github.ref == 'refs/heads/master' &&
+            secrets.CODESIGN_MAC_NOTARY_PASSWORD || '' }}
+          NOTARY_TEAM_ID:
+            ${{ github.ref == 'refs/heads/master' && secrets.CODESIGN_MAC_TEAM_ID || ''
+            }}
+        run: |
+          notarize() {
+            xcrun notarytool submit "$1" --wait --output-format json --apple-id "$NOTARY_APPLE_ID" \
+              --password "$NOTARY_PASSWORD" --team-id "$NOTARY_TEAM_ID" > notary.json
+            [ "$(jq -r .status notary.json)" = Accepted ] || { cat notary.json; exit 1; }
+          }
+          seal_app() {
+            if [ "$SIGN" = true ]; then
+              codesign --force --deep --options runtime --timestamp --sign "$IDENTITY" "$1"
+              ditto -c -k --sequesterRsrc --keepParent "$1" notarize.zip
+              notarize notarize.zip
+              xcrun stapler staple "$1"
+              spctl --assess --type execute --verbose=4 "$1"
+            else
+              codesign --force --deep --sign - "$1"
+            fi
+          }
+          read -r version date < <(pixi run python -c \
+            "exec(open('src/easyshapes_app/_version.py').read()); print(version, date)")
+          sed -i '' "s|<Version>0.0.0</Version>|<Version>${version%%+*}</Version>|" \
+            Installer/config/config.xml Installer/packages/core/meta/package.xml
+          sed -i '' "s|<ReleaseDate>2000-01-01</ReleaseDate>|<ReleaseDate>$date</ReleaseDate>|" \
+            Installer/packages/core/meta/package.xml
+          cp COPYING Installer/packages/core/meta/
+          ditto dist/easyshapes.app Installer/packages/core/data/easyshapes.app
+          cp -R dist/easyshapes/licenses Installer/packages/core/data/
+          mkdir uninstaller
+          (cd uninstaller && ../ifw/bin/binarycreator --mt -c ../Installer/macos/uninstaller/config.xml)
+          seal_app "uninstaller/Uninstall EasyShapes.app"
+          cp -R Installer/macos/packages/. Installer/packages/
+          mkdir -p Installer/packages/maintenancetool/data/maintenancetool
+          ditto "uninstaller/Uninstall EasyShapes.app" \
+            "Installer/packages/maintenancetool/data/maintenancetool/Uninstall EasyShapes.app"
+          name="EasyShapes-$version-macos-arm64"
+          ifw/bin/binarycreator --offline-only \
+            -c Installer/config/config.xml -p Installer/packages "$name.app"
+          seal_app "$name.app"
+          mkdir image
+          ditto "$name.app" "image/$name.app"
+          hdiutil create -volname EasyShapes -srcfolder image -ov -format UDZO "$name.dmg"
+          if [ "$SIGN" = true ]; then
+            codesign --force --timestamp --sign "$IDENTITY" "$name.dmg"
+            notarize "$name.dmg"
+            xcrun stapler staple "$name.dmg"
+            spctl --assess --type open --context context:primary-signature --verbose=4 "$name.dmg"
+          fi
+          echo "name=$name.dmg" >> "$GITHUB_OUTPUT"
+
+      - name: Upload the installer
+        uses: ./.github/actions/upload-artifact
+        with:
+          name: installer-macos
+          path: ${{ steps.installer.outputs.name }}
+
+  build-linux:
+    needs: draft-release-notes
+    if: >-
+      !cancelled() && needs.draft-release-notes.result != 'failure' &&
+      !contains(needs.draft-release-notes.outputs.tag_name, '.post')
+    runs-on: ubuntu-22.04
+    defaults:
+      run:
+        shell: bash
+    env:
+      IFW_URL: https://download.qt.io/online/qtsdkrepository/linux_x64/ifw/tools_ifw_411/qt.tools.ifw.411/4.11.0-0-202603231357ifw-linux-x64.7z
+      IFW_SHA256: 79ef906970c7e4be9ec15447fd5acb0a8ae2ab41aef5f9184086ce3972eddbc7
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Tag the commit with the drafted version
+        if: needs.draft-release-notes.outputs.tag_name != ''
+        run: git tag "${{ needs.draft-release-notes.outputs.tag_name }}"
+
+      - name: Set up pixi
+        uses: ./.github/actions/setup-pixi
+
+      - name: Install the X libraries
+        run: |
+          sudo apt-get install -y xvfb libxcb-cursor0 libxcb-icccm4 libxcb-image0 \
+            libxcb-keysyms1 libxcb-render-util0 libxcb-shape0 libxcb-util1 libxcb-xkb1 \
+            libxkbcommon-x11-0
+
+      - name: Build the app and copy its licences
+        run: |
+          pixi run freeze
+          pixi run freeze-licenses
+
+      - name: Smoke test
+        timeout-minutes: 5
+        run: xvfb-run -a dist/easyshapes/easyshapes --smoke-test
+
+      - name: Fetch QtIFW
+        run: |
+          curl -fsSL -o ifw.7z "$IFW_URL"
+          echo "$IFW_SHA256  ifw.7z" | sha256sum -c -
+          7z x ifw.7z -oifw > /dev/null
+
+      - name: Make the installer
+        id: installer
+        run: |
+          read -r version date < <(pixi run python -c \
+            "exec(open('src/easyshapes_app/_version.py').read()); print(version, date)")
+          sed -i "s|<Version>0.0.0</Version>|<Version>${version%%+*}</Version>|" \
+            Installer/config/config.xml Installer/packages/core/meta/package.xml
+          sed -i "s|<ReleaseDate>2000-01-01</ReleaseDate>|<ReleaseDate>$date</ReleaseDate>|" \
+            Installer/packages/core/meta/package.xml
+          cp COPYING Installer/packages/core/meta/
+          cp -r dist/easyshapes/. Installer/packages/core/data/
+          name="EasyShapes-$version-linux-x86_64"
+          ifw/bin/binarycreator --offline-only \
+            -c Installer/config/config.xml -p Installer/packages "$name.run"
+          zip -j "$name.zip" "$name.run"
+          echo "name=$name.zip" >> "$GITHUB_OUTPUT"
+
+      - name: Upload the installer
+        uses: ./.github/actions/upload-artifact
+        with:
+          name: installer-linux
+          path: ${{ steps.installer.outputs.name }}
+
+  attach-installers:
+    needs: [draft-release-notes, build-windows, build-macos, build-linux]
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Download the installers
+        uses: ./.github/actions/download-artifact
+        with:
+          name: ''
+          pattern: installer-*
+          merge-multiple: true
+          path: installers
+
+      - name: Write the version into the install scripts
+        env:
+          TAG: ${{ needs.draft-release-notes.outputs.tag_name }}
+        run: |
+          for script in install.sh install.ps1; do
+            sed "s/@VERSION@/${TAG#v}/" "Installer/$script" > "installers/$script"
+          done
+
+      - name: Setup easyscience[bot]
+        id: bot
+        uses: ./.github/actions/setup-easyscience-bot
+        with:
+          app-id: ${{ vars.EASYSCIENCE_APP_ID }}
+          private-key: ${{ secrets.EASYSCIENCE_APP_KEY }}
+
+      - name: Attach the installers to the draft
+        uses: softprops/action-gh-release@v3
+        with:
+          draft: true
+          tag_name: ${{ needs.draft-release-notes.outputs.tag_name }}
+          files: installers/*
         env:
           GITHUB_TOKEN: ${{ steps.bot.outputs.token }}

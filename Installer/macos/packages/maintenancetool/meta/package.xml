@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Package>
+    <DisplayName>Uninstaller</DisplayName>
+    <Name>maintenancetool</Name>
+    <Description>Removes EasyShapes.</Description>
+    <Version>1.0.0</Version>
+    <ReleaseDate>2026-12-02</ReleaseDate>
+    <Virtual>true</Virtual>
+    <ForcedInstallation>true</ForcedInstallation>
+    <RequiresAdminRights>false</RequiresAdminRights>
+    <Script>maintenancescript.qs</Script>
+</Package>

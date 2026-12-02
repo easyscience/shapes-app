@@ -1,0 +1,14 @@
+// SPDX-FileCopyrightText: 2024 EasyApp contributors
+// SPDX-License-Identifier: BSD-3-Clause
+// © 2024 Contributors to the EasyApp project <https://github.com/easyscience/EasyApp>
+
+import QtQuick
+
+import EasyApplication.Gui.Components as EaComponents
+
+import Gui.Globals as Globals
+
+
+// Empty until the summary can be exported
+EaComponents.SideBarColumn {
+}

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Package>
+    <DisplayName>EasyShapes</DisplayName>
+    <Name>core</Name>
+    <Description>The EasyShapes application</Description>
+    <!-- The build job writes the app version and its commit date here -->
+    <Version>0.0.0</Version>
+    <ReleaseDate>2000-01-01</ReleaseDate>
+    <Licenses>
+        <License name="EasyShapes licence" file="DISTRIBUTION-LICENSE.txt" />
+        <License name="GNU General Public License v3" file="COPYING" />
+    </Licenses>
+    <ForcedInstallation>true</ForcedInstallation>
+    <Script>installscript.qs</Script>
+    <UserInterfaces>
+        <UserInterface>shortcutwidget.ui</UserInterface>
+        <UserInterface>symlinkwidget.ui</UserInterface>
+    </UserInterfaces>
+</Package>

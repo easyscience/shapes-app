@@ -11,30 +11,36 @@
 
 **EasyShapes** is a scientific software for generation of ordered
 molecular aggregates and pre-assembled composite structures to seed
-molecular dynamics (md) simulations aimed at studying equilibration
-(relaxation) processes in soft matter and biomolecular systems..
+molecular dynamics (MD) simulations aimed at studying equilibration
+(relaxation) processes in soft matter and biomolecular systems.
 
 <!-- HOME REPOSITORY SECTION -->
 
-**EasyShapes** is available as a cross-platform Qt QML desktop
+**EasyShapes** is developed as a cross-platform Qt QML desktop
 application.
+
+License:
+[BSD 3-Clause](https://github.com/easyscience/shapes-app/blob/master/LICENSE)
 
 ## Useful Links
 
-- 📖 [Documentation](https://easyscience.github.io/shapes-app/latest)
+### For Users
+
+- 📖 [Documentation](https://easyscience.github.io/shapes-app/dev)
 - 🚀
-  [Getting Started](https://easyscience.github.io/shapes-app/latest/introduction)
-- 🧪
-  [Tutorials](https://easyscience.github.io/shapes-app/latest/tutorials)
+  [Getting Started](https://easyscience.github.io/shapes-app/dev/introduction)
+- 🧪 [Tutorials](https://easyscience.github.io/shapes-app/dev/tutorials)
 - 💬
-  [Get in Touch](https://easyscience.github.io/shapes-app/latest/introduction/#get-in-touch)
+  [Questions and Feedback](https://easyscience.github.io/shapes-app/dev/introduction/#questions-and-feedback)
 - 🧾
-  [Citation](https://easyscience.github.io/shapes-app/latest/introduction/#citation)
-- 🤝
-  [Contributing](https://easyscience.github.io/shapes-app/latest/introduction/#contributing)
-- 🐞 [Issue Tracker](https://github.com/easyscience/shapes-app/issues)
-- 💡
-  [Discussions](https://github.com/easyscience/shapes-app/discussions)
+  [Citation](https://easyscience.github.io/shapes-app/dev/introduction/#citation)
+
+### For Contributors
+
 - 🧑‍💻 [Source Code](https://github.com/easyscience/shapes-app)
-- ⚖️
-  [License](https://raw.githubusercontent.com/easyscience/shapes-app/refs/heads/master/LICENSE)
+- 🐞 [Issue Tracker](https://github.com/easyscience/shapes-app/issues)
+- 💡 [Discussions](https://github.com/easyscience/shapes/discussions)
+- 🤝
+  [Contributing Guide](https://github.com/easyscience/shapes-app/blob/develop/CONTRIBUTING.md)
+- 🛡
+  [Code of Conduct](https://github.com/easyscience/.github/blob/master/CODE_OF_CONDUCT.md)
