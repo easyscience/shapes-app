@@ -79,30 +79,43 @@ Rectangle {
         }
     }
 
+    // Line k draws row k. QtGraphs never clears a removed line's drawing,
+    // so lines are never removed: one without a curve stays, hidden
+    property var lines: []
+
     // Fills each shown curve's line, lowered by its place among the shown
-    // ones. Hidden curves keep their old points, out of sight
+    // ones, and names it after its curve for the hover tooltip. Hidden
+    // lines keep their old points, out of sight
     function redraw() {
+        const count = root.curves ? root.curves.count : 0
+        while (root.lines.length < count) {
+            const line = lineMaker.createObject(chart, { row: root.lines.length })
+            chart.addSeries(line)
+            root.lines.push(line)
+        }
         const rows = []
-        for (let row = 0; root.curves && row < root.curves.count; ++row) {
-            const series = seriesMaker.objectAt(row)
-            if (!series || !root.curves.get(row).shown)
-                continue
+        root.lines.forEach((line, row) => {
+            line.visible = row < count && root.curves.get(row).shown
+            if (!line.visible)
+                return
+            line.name = root.curves.get(row).name
             const shift = rows.length * root.stagger
             const points = Globals.BackendWrapper.scatteringCurvePoints(row)
-            series.replace(shift ? points.map(p => Qt.point(p.x, p.y - shift)) : points)
+            line.replace(shift ? points.map(p => Qt.point(p.x, p.y - shift)) : points)
             rows.push(row)
-        }
+        })
         root.shownRows = rows
     }
 
+    Component.onCompleted: redraw()
     onStaggerChanged: redraw()
 
-    // A removed row redraws from objectRemoved instead: by then the lines
-    // below it have moved up to their new rows
     Connections {
         target: root.curves
         function onDataChanged() { root.redraw() }
         function onModelReset() { root.redraw() }
+        function onRowsInserted() { root.redraw() }
+        function onRowsRemoved() { root.redraw() }
     }
     // Saved once the Analysis page has shown this tab, as a hidden chart
     // renders nothing; twice the screen's pixels, so it stays sharp on
@@ -117,28 +130,14 @@ Rectangle {
         }
     }
 
-    // One line per curve, in its row's colour, named after its curve for
-    // the hover tooltip. The roles come through model: a series has its
-    // own name property
-    Instantiator {
-        id: seriesMaker
-        model: root.curves
-        delegate: LineSeries {
-            required property int index
-            required property var model
-            name: model.name
+    // A curve's line, in its row's colour
+    Component {
+        id: lineMaker
+        LineSeries {
+            property int row
             width: 2
-            color: Globals.Vars.scatteringColors[index] ?? '#898781'
-            visible: model.shown
+            color: Globals.Vars.scatteringColors[row] ?? '#898781'
             hoverable: root.hoverShown
-        }
-        onObjectAdded: (index, object) => {
-            chart.addSeries(object)
-            root.redraw()
-        }
-        onObjectRemoved: (index, object) => {
-            chart.removeSeries(object)
-            root.redraw()
         }
     }
 
