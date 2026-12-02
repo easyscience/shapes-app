@@ -368,6 +368,8 @@ jobs:
             Installer/config/config.xml Installer/packages/core/meta/package.xml
           sed -i "s|<ReleaseDate>2000-01-01</ReleaseDate>|<ReleaseDate>$date</ReleaseDate>|" \
             Installer/packages/core/meta/package.xml
+          sed -i "s|@ApplicationsDirUser@/EasyShapes|@HomeDir@/EasyShapes|" \
+            Installer/config/config.xml
           cp COPYING Installer/packages/core/meta/
           cp -r dist/easyshapes/. Installer/packages/core/data/
           name="EasyShapes-$version-linux-x86_64"
