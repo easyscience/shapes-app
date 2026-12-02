@@ -30,11 +30,13 @@ Rectangle {
     readonly property bool running: Globals.BackendWrapper.scatteringRunningCurve !== ""
     // Decades each further shown curve goes down
     readonly property real stagger: Globals.Vars.scatteringStaggered ? Globals.Vars.scatteringStaggerDecades : 0
-    // Rows ticked Show, in order: the k-th is drawn k × stagger lower
-    property var shownRows: []
+    // Names of the curves ticked Show, in order: the k-th is drawn
+    // k × stagger lower. Names, not rows: a removed row may still be
+    // listed here until the next redraw
+    property var shownNames: []
     // The parts below show by this and running, not by each other's
     // visible: a hidden parent hides its children's, which never came back
-    readonly property bool hasPlot: shownRows.length > 0
+    readonly property bool hasPlot: shownNames.length > 0
 
     // Page state: the legend on at first, the hover tooltip off, a drag
     // zooms into a box (else it pans). hoverText is '' while the mouse is
@@ -93,18 +95,18 @@ Rectangle {
             chart.addSeries(line)
             root.lines.push(line)
         }
-        const rows = []
+        const names = []
         root.lines.forEach((line, row) => {
             line.visible = row < count && root.curves.get(row).shown
             if (!line.visible)
                 return
             line.name = root.curves.get(row).name
-            const shift = rows.length * root.stagger
+            const shift = names.length * root.stagger
             const points = Globals.BackendWrapper.scatteringCurvePoints(row)
             line.replace(shift ? points.map(p => Qt.point(p.x, p.y - shift)) : points)
-            rows.push(row)
+            names.push(line.name)
         })
-        root.shownRows = rows
+        root.shownNames = names
     }
 
     Component.onCompleted: redraw()
@@ -288,7 +290,7 @@ Rectangle {
             // The values at the mouse as they are: back from log10, with the
             // curve's staggered shift added back
             onHover: (seriesName, position, value) => {
-                const k = root.shownRows.findIndex(row => root.curves.get(row).name === seriesName)
+                const k = root.shownNames.indexOf(seriesName)
                 const shift = Math.max(k, 0) * root.stagger
                 root.hoverPoint = position
                 root.hoverText = qsTr("%1: q = %2 Å⁻¹, I = %3 cm⁻¹")
@@ -356,7 +358,7 @@ Rectangle {
             // than "-2": the title is yTitle instead
             axisY: ValueAxis {
                 titleVisible: false
-                min: root.ranges ? root.ranges.ymin - Math.max(0, root.shownRows.length - 1) * root.stagger : 0
+                min: root.ranges ? root.ranges.ymin - Math.max(0, root.shownNames.length - 1) * root.stagger : 0
                 max: root.ranges ? root.ranges.ymax : 1
                 tickInterval: max - min >= 2 ? 1 : 0
                 labelDecimals: tickInterval === 1 ? 0 : -1
@@ -395,11 +397,11 @@ Rectangle {
                 anchors.centerIn: parent
 
                 Repeater {
-                    model: root.shownRows
+                    model: root.shownNames
 
                     Row {
                         required property int index
-                        required property int modelData
+                        required property string modelData
                         spacing: EaStyle.Sizes.fontPixelSize * 0.5
 
                         Rectangle {
@@ -407,11 +409,11 @@ Rectangle {
                             width: EaStyle.Sizes.fontPixelSize * 1.5
                             height: 3
                             radius: 1.5
-                            color: Globals.Vars.scatteringColor(root.curves.get(modelData).name)
+                            color: Globals.Vars.scatteringColor(modelData)
                         }
                         EaElements.Label {
                             textFormat: Text.RichText
-                            text: root.curves.get(modelData).name
+                            text: modelData
                                   + (index > 0 && root.stagger ? ` ×10<sup>${-index * root.stagger}</sup>` : "")
                         }
                     }
