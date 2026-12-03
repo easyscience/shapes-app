@@ -1,6 +1,9 @@
 // SPDX-FileCopyrightText: 2026 EasyScience contributors <https://github.com/easyscience>
 // SPDX-License-Identifier: BSD-3-Clause
 
+// The folders the box on the Finished page deletes; empty when it can't
+var dataFolders = [];
+
 // Loaded by the installer and the uninstaller alike. The uninstaller runs
 // no component script, so its pages are set up here
 function Controller() {
@@ -25,3 +28,29 @@ function shapespyerDirs() {
             + "/Shapespyer"
     };
 }
+
+// Uninstall: the Finished page's "run it" box, which QtIFW hides there,
+// offers to delete Shapespyer's default folders, unticked. Greyed when
+// config.yaml moves app_path: that folder is the user's to delete
+Controller.prototype.FinishedPageCallback = function () {
+    if (!installer.isUninstaller())
+        return;
+    var dirs = shapespyerDirs();
+    var configFile = dirs.config + "/config.yaml";
+    var moved = installer.fileExists(configFile)
+        && /^app_path:[ \t]*(\S.*?)[ \t]*$/m.exec(installer.readFile(configFile, "UTF-8"));
+    dataFolders = moved ? [] : [dirs.data, dirs.config].filter(function (dir, i, all) {
+        return all.indexOf(dir) === i && installer.fileExists(dir);
+    });
+    if (!moved && !dataFolders.length)
+        return;
+    var page = gui.currentPageWidget();
+    page.RunItCheckBox.text = "Also delete this data";
+    page.RunItCheckBox.checked = false;
+    page.RunItCheckBox.enabled = !moved;
+    page.RunItCheckBox.visible = true;
+    page.MessageLabel.text += moved
+        ? "\n\nEasyShapes' data is set to " + moved[1] + " and can't be deleted by the uninstaller."
+        : "\n\nEasyShapes' data stays in " + dataFolders.join(" and ")
+            + ", with the projects saved there.";
+};
