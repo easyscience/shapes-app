@@ -93,6 +93,9 @@ if __name__ == '__main__':
     QLocale.setDefault(QLocale.c())
     app = QGuiApplication(sys.argv)
     app.setWindowIcon(QIcon(str(CURRENT_DIR / 'Gui' / 'Resources' / 'Logos' / 'App.png')))
+    # Wayland ignores the window icon: it takes the icon from the menu
+    # entry of this name, which the Linux installer writes
+    app.setDesktopFileName('EasyShapes')
     console.debug(f'Qt Application created {app}')
 
     engine = QQmlApplicationEngine()
