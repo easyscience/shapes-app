@@ -7,6 +7,8 @@ var dataFolders = [];
 // Loaded by the installer and the uninstaller alike. The uninstaller runs
 // no component script, so its pages are set up here
 function Controller() {
+    if (installer.isUninstaller())
+        installer.finishButtonClicked.connect(removeShapespyerData);
 }
 
 // Shapespyer's settings folder and its default data folder (app_path), as
@@ -54,3 +56,17 @@ Controller.prototype.FinishedPageCallback = function () {
         : "\n\nEasyShapes' data stays in " + dataFolders.join(" and ")
             + ", with the projects saved there.";
 };
+
+// Finish clicked after an uninstall: deletes the folders the Finished
+// page's box named, if it is ticked. QtIFW has no operation that deletes
+// a folder with files in it, so the system's own command does
+function removeShapespyerData() {
+    if (!gui.pageById(QInstaller.InstallationFinished).RunItCheckBox.checked)
+        return;
+    dataFolders.forEach(function (dir) {
+        if (systemInfo.kernelType === "winnt")
+            installer.execute("cmd", ["/c", "rmdir", "/s", "/q", dir]);
+        else
+            installer.execute("/bin/rm", ["-rf", dir]);
+    });
+}
