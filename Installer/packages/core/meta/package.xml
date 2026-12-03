@@ -15,6 +15,5 @@
     <UserInterfaces>
         <UserInterface>shortcutwidget.ui</UserInterface>
         <UserInterface>symlinkwidget.ui</UserInterface>
-        <UserInterface>removedatawidget.ui</UserInterface>
     </UserInterfaces>
 </Package>
