@@ -961,10 +961,21 @@ pixi install
 <li>If your GROMACS program has another name or is not on <code>PATH</code> (for
   example <code>gmx_mpi</code>), set it in the Shapespyer <code>config.yaml</code>, in the
   settings folder listed under
-  <a href="#uninstalling-easyshapes-and-pixi">Uninstalling</a>:
+  <a href="#uninstalling-easyshapes-and-pixi">Uninstalling</a>. Create the file if
+  it isn't there:
   <div class="language-yaml highlight"><pre><span></span><code><span class="nt">gmx_executable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/path/to/gmx</span>
 </code></pre></div></li>
 </ul>
+<h4 id="gromacs-on-ess-visa">GROMACS on ESS VISA</h4>
+<p>On ESS VISA, GROMACS runs only inside an Apptainer image, so EasyShapes
+can't find <code>gmx</code>. On each new ESS VISA instance, run this once in a
+terminal:</p>
+<p>Download <code>setup-gmx-visa.sh</code> from the latest release on the
+<a href="https://github.com/easyscience/shapes-app/releases"><abbr title="A web-based platform for version control and collaboration.">GitHub</abbr> Releases page</a>,
+then run <code>bash setup-gmx-visa.sh</code>.</p>
+<p>It creates <code>~/bin/gmx</code>, which runs GROMACS from the image, and sets it
+as <code>gmx_executable</code> in <code>config.yaml</code>. If <code>config.yaml</code> already exists,
+it prints the line to add yourself. Restart EasyShapes if it is open.</p>
 <h2 id="development-setup">Development Setup</h2>
 <p>To work on the EasyShapes code itself (tests, formatting,
 documentation), see the
