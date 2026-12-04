@@ -1,9 +1,10 @@
 #!/bin/bash
 # SPDX-FileCopyrightText: 2026 EasyScience contributors <https://github.com/easyscience>
 # SPDX-License-Identifier: BSD-3-Clause
-# Sets up GROMACS for EasyShapes on a VISA instance, once per instance.
-# VISA has GROMACS only inside an Apptainer image, so ~/bin/gmx runs it
-# from there, and Shapespyer's config.yaml points EasyShapes to it.
+# Sets up GROMACS for EasyShapes on an ESS VISA instance, once per
+# instance. ESS VISA has GROMACS only inside an Apptainer image, so
+# ~/bin/gmx runs it from there, and Shapespyer's config.yaml points
+# EasyShapes to it.
 set -euo pipefail
 
 images_dir=/apps/containers/bin/gromacs
@@ -16,7 +17,7 @@ if [[ ${#images[@]} -eq 0 ]]; then
     echo "No GROMACS image found in $images_dir." >&2
     exit 1
 fi
-# The newest version, when VISA has several
+# The newest version, when ESS VISA has several
 image=$(printf '%s\n' "${images[@]}" | sort -V | tail -n 1)
 if ! apptainer=$(command -v apptainer); then
     echo 'apptainer was not found.' >&2
