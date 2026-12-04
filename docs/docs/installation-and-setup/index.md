@@ -206,9 +206,9 @@ EasyShapes builds structures on its own. To equilibrate them
 
 #### GROMACS on ESS VISA
 
-On ESS VISA, GROMACS runs only inside an Apptainer image, so
-EasyShapes can't find `gmx`. On each new ESS VISA instance, run this
-once in a terminal:
+On ESS VISA, GROMACS runs only inside an Apptainer image, so EasyShapes
+can't find `gmx`. On each new ESS VISA instance, run this once in a
+terminal:
 
 {% if app_version == 'dev' %}
 Download `setup-gmx-visa.sh` from the latest release on the
