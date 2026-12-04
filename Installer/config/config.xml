@@ -12,4 +12,5 @@
     <WizardStyle>Modern</WizardStyle>
     <MaintenanceToolName>Uninstall EasyShapes</MaintenanceToolName>
     <SupportsModify>false</SupportsModify>
+    <ControlScript>controller.qs</ControlScript>
 </Installer>

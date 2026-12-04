@@ -240,7 +240,7 @@ jobs:
 
       - name: Smoke test
         timeout-minutes: 5
-        run: dist/easyshapes.app/Contents/MacOS/easyshapes --smoke-test
+        run: dist/EasyShapes.app/Contents/MacOS/easyshapes --smoke-test
 
       - name: Fetch QtIFW
         run: |
@@ -290,7 +290,7 @@ jobs:
           sed -i '' "s|<ReleaseDate>2000-01-01</ReleaseDate>|<ReleaseDate>$date</ReleaseDate>|" \
             Installer/packages/core/meta/package.xml
           cp COPYING Installer/packages/core/meta/
-          ditto dist/easyshapes.app Installer/packages/core/data/easyshapes.app
+          ditto dist/EasyShapes.app Installer/packages/core/data/EasyShapes.app
           cp -R dist/easyshapes/licenses Installer/packages/core/data/
           mkdir uninstaller
           (cd uninstaller && ../ifw/bin/binarycreator --mt -c ../Installer/macos/uninstaller/config.xml)

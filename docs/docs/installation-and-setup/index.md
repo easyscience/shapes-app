@@ -82,6 +82,9 @@ One line downloads the installer for your system and starts it.
   install over an existing installation.
 - To uninstall on Windows, use **Settings** › **Apps**. On macOS and
   Linux, run **Uninstall EasyShapes** in the installation folder.
+- Uninstalling keeps EasyShapes' data, including the projects saved in
+  its folder. To delete it too, tick **Also delete this data** on the
+  uninstaller's last page. Leave it unticked when you update.
 {% endif %}
 
 ## Installing with Pixi { #installing-with-pixi data-toc-label="Installing with Pixi" }

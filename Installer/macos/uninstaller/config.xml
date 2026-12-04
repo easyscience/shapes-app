@@ -6,4 +6,5 @@
     <Publisher>EasyScience</Publisher>
     <MaintenanceToolName>Uninstall EasyShapes</MaintenanceToolName>
     <InstallerApplicationIcon>../../../src/easyshapes_app/Gui/Resources/Logos/App</InstallerApplicationIcon>
+    <ControlScript>../../config/controller.qs</ControlScript>
 </Installer>
