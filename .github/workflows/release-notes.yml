@@ -140,10 +140,14 @@ jobs:
       - name: Sign the app
         if: github.ref == 'refs/heads/master'
         env: &keylocker
-          SM_HOST: ${{ secrets.CODESIGN_WIN_KEYLOCKER_HOST }}
+          SM_HOST:
+            ${{ secrets.CODESIGN_WIN_KEYLOCKER_HOST || vars.CODESIGN_WIN_KEYLOCKER_HOST
+            }}
           SM_API_KEY: ${{ secrets.CODESIGN_WIN_KEYLOCKER_API_KEY }}
           SM_CLIENT_CERT_PASSWORD: ${{ secrets.CODESIGN_WIN_CERT_P12_PASSWORD }}
-          KEYPAIR_ALIAS: ${{ secrets.CODESIGN_WIN_KEYLOCKER_KEYPAIR_ALIAS }}
+          KEYPAIR_ALIAS:
+            ${{ secrets.CODESIGN_WIN_KEYLOCKER_KEYPAIR_ALIAS ||
+            vars.CODESIGN_WIN_KEYLOCKER_KEYPAIR_ALIAS }}
           MSYS_NO_PATHCONV: '1'
         run: |
           smctl sign --simple --input dist/easyshapes/easyshapes.exe \
@@ -236,7 +240,7 @@ jobs:
 
       - name: Smoke test
         timeout-minutes: 5
-        run: dist/easyshapes.app/Contents/MacOS/easyshapes --smoke-test
+        run: dist/EasyShapes.app/Contents/MacOS/easyshapes --smoke-test
 
       - name: Fetch QtIFW
         run: |
@@ -262,7 +266,11 @@ jobs:
           notarize() {
             xcrun notarytool submit "$1" --wait --output-format json --apple-id "$NOTARY_APPLE_ID" \
               --password "$NOTARY_PASSWORD" --team-id "$NOTARY_TEAM_ID" > notary.json
-            [ "$(jq -r .status notary.json)" = Accepted ] || { cat notary.json; exit 1; }
+            [ "$(jq -r .status notary.json)" = Accepted ] && return
+            cat notary.json
+            xcrun notarytool log "$(jq -r .id notary.json)" --apple-id "$NOTARY_APPLE_ID" \
+              --password "$NOTARY_PASSWORD" --team-id "$NOTARY_TEAM_ID"
+            exit 1
           }
           seal_app() {
             if [ "$SIGN" = true ]; then
@@ -282,7 +290,7 @@ jobs:
           sed -i '' "s|<ReleaseDate>2000-01-01</ReleaseDate>|<ReleaseDate>$date</ReleaseDate>|" \
             Installer/packages/core/meta/package.xml
           cp COPYING Installer/packages/core/meta/
-          ditto dist/easyshapes.app Installer/packages/core/data/easyshapes.app
+          ditto dist/EasyShapes.app Installer/packages/core/data/EasyShapes.app
           cp -R dist/easyshapes/licenses Installer/packages/core/data/
           mkdir uninstaller
           (cd uninstaller && ../ifw/bin/binarycreator --mt -c ../Installer/macos/uninstaller/config.xml)
@@ -368,6 +376,8 @@ jobs:
             Installer/config/config.xml Installer/packages/core/meta/package.xml
           sed -i "s|<ReleaseDate>2000-01-01</ReleaseDate>|<ReleaseDate>$date</ReleaseDate>|" \
             Installer/packages/core/meta/package.xml
+          sed -i "s|@ApplicationsDirUser@/EasyShapes|@HomeDir@/EasyShapes|" \
+            Installer/config/config.xml
           cp COPYING Installer/packages/core/meta/
           cp -r dist/easyshapes/. Installer/packages/core/data/
           name="EasyShapes-$version-linux-x86_64"

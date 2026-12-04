@@ -13,6 +13,7 @@ import threading
 from pathlib import Path
 
 import EasyApplication
+from PySide6.QtCore import QLocale
 from PySide6.QtCore import QMetaObject
 from PySide6.QtCore import Qt
 from PySide6.QtCore import QTimer
@@ -88,8 +89,13 @@ if __name__ == '__main__':
     qmlRegisterSingletonType(Backend, 'Backends', 1, 0, 'PyBackend')
     console.debug('Backend class is registered as a singleton type for QML')
 
+    # A dot for decimals in every locale, as parseFloat and the backend
+    QLocale.setDefault(QLocale.c())
     app = QGuiApplication(sys.argv)
     app.setWindowIcon(QIcon(str(CURRENT_DIR / 'Gui' / 'Resources' / 'Logos' / 'App.png')))
+    # Wayland ignores the window icon: it takes the icon from the menu
+    # entry of this name, which the Linux installer writes
+    app.setDesktopFileName('EasyShapes')
     console.debug(f'Qt Application created {app}')
 
     engine = QQmlApplicationEngine()

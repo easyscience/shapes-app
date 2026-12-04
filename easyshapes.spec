@@ -50,4 +50,4 @@ exe = EXE(
 )
 coll = COLLECT(exe, a.binaries, a.datas, name='easyshapes')
 if sys.platform == 'darwin':
-    app = BUNDLE(coll, name='easyshapes.app', icon=ICON)
+    app = BUNDLE(coll, name='EasyShapes.app', icon=ICON)

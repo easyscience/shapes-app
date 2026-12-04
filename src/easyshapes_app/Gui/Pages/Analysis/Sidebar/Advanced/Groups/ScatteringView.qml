@@ -16,8 +16,8 @@ import Gui.Globals as Globals
 
 
 // The SANS curves with data: which are drawn on the Scattering tab, and so
-// exported, and which are removed. A curve's colour is its row's, in the
-// swatch here and on the chart.
+// exported, and which are removed. A curve keeps its colour while listed,
+// here and on the chart; its dropdown here picks another.
 EaElements.GroupColumn {
     id: root
     property double halfWidth: (EaStyle.Sizes.sideBarContentWidth - EaStyle.Sizes.fontPixelSize) / 2
@@ -49,7 +49,7 @@ EaElements.GroupColumn {
 
         columnWidths: [
             EaStyle.Sizes.fontPixelSize * 2.5,
-            EaStyle.Sizes.fontPixelSize * 1.5,
+            EaStyle.Sizes.fontPixelSize * 4,
             -1,
             EaStyle.Sizes.fontPixelSize * 5,
             EaStyle.Sizes.fontPixelSize * 3.5,
@@ -102,18 +102,16 @@ EaElements.GroupColumn {
                 text: index + 1
                 enabled: false
             }
-            // The curve's line, in its colour, as the chart's legend shows
-            // it; the name stays in the text colour
-            Item {
-                height: parent.height
-
-                Rectangle {
-                    anchors.centerIn: parent
-                    width: parent.width
-                    height: 3
-                    radius: 1.5
-                    color: Globals.Vars.scatteringColors[index] ?? '#898781'
-                }
+            // The curve's colour, as the chart and its legend show it: the
+            // first free one for a new curve, or one picked here. The name
+            // stays in the text colour
+            EaComponents.TableViewComboBox {
+                function swatch(color) { return `<font face="$ICONS_FAMILY" color="${color}"></font>` }
+                model: Globals.Vars.scatteringColors.map(swatch)
+                currentIndex: Globals.Vars.scatteringColorIndex[name] ?? -1
+                displayText: swatch(Globals.Vars.scatteringColor(name))
+                onActivated: (i) => Globals.Vars.scatteringColorIndex =
+                                 Object.assign({}, Globals.Vars.scatteringColorIndex, { [name]: i })
             }
             // Hovering shows how the curve was calculated
             EaComponents.TableViewLabel {
