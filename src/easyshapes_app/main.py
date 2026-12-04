@@ -7,6 +7,7 @@ The app's entry point: the splash, the examples, then the window.
 import logging
 import multiprocessing
 import os
+import shutil
 import subprocess  # noqa: S404 - only runs this app itself
 import sys
 import threading
@@ -72,6 +73,11 @@ if __name__ == '__main__':
 
     # Fills Project › Examples, unassembled, while the splash shows.
     try:
+        # A first start takes the build's copy of shapespyer's assets:
+        # the library then works when GitLab can't be reached
+        assets = AppFileManager().app_path / 'LocalAssets'
+        if (CURRENT_DIR / 'LocalAssets').is_dir() and not (assets / 'remote_index.yml').exists():
+            shutil.copytree(CURRENT_DIR / 'LocalAssets', assets, dirs_exist_ok=True)
         make_examples(AppFileManager().app_path / 'Examples', version=_version.version)
     # Offline, or the library lacks a component: the app starts anyway,
     # and the next start tries again

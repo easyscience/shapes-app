@@ -25,7 +25,9 @@ a = Analysis(
     ['src/easyshapes_app/main.py'],
     pathex=['src/easyshapes_app'],
     binaries=easyapp_binaries,
-    datas=[('src/easyshapes_app', '.'), *easyapp_datas],
+    # shapespyer's assets, from pixi run freeze-assets: main.py copies
+    # them on a first start
+    datas=[('src/easyshapes_app', '.'), ('build/LocalAssets', 'LocalAssets'), *easyapp_datas],
     hiddenimports=easyapp_hiddenimports,
     hookspath=['tools/pyinstaller_hooks'],
 )
