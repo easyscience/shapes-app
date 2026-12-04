@@ -252,7 +252,9 @@ license-check = 'python tools/license_headers.py check src/ tests/ --exclude-fro
 ####################################
 # 🚀 Other Development & Build Tasks
 ####################################
-freeze = { cmd = 'pyinstaller easyshapes.spec --log-level WARN --noconfirm --clean', depends-on = ['freeze-assets'] }
+freeze = { cmd = 'pyinstaller easyshapes.spec --log-level WARN --noconfirm --clean', depends-on = [
+  'freeze-assets'
+] }
 freeze-assets = 'python tools/bundle_assets.py'
 freeze-licenses = 'python tools/collect_licenses.py'
 
