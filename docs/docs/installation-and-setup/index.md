@@ -198,10 +198,31 @@ EasyShapes builds structures on its own. To equilibrate them
 - If your GROMACS program has another name or is not on `PATH` (for
   example `gmx_mpi`), set it in the Shapespyer `config.yaml`, in the
   settings folder listed under
-  [Uninstalling](#uninstalling-easyshapes-and-pixi):
+  [Uninstalling](#uninstalling-easyshapes-and-pixi). Create the file if
+  it isn't there:
   ```yaml
   gmx_executable: /path/to/gmx
   ```
+
+#### GROMACS on VISA
+
+On VISA, GROMACS runs only inside an Apptainer image, so EasyShapes
+can't find `gmx`. On each new VISA instance, run this once in a
+terminal:
+
+{% if app_version == 'dev' %}
+Download `setup-gmx-visa.sh` from the latest release on the
+[GitHub Releases page](https://github.com/easyscience/shapes-app/releases),
+then run `bash setup-gmx-visa.sh`.
+{% else %}
+```txt
+curl -LsSf https://github.com/easyscience/shapes-app/releases/download/v{{ app_version }}/setup-gmx-visa.sh | bash
+```
+{% endif %}
+
+It creates `~/bin/gmx`, which runs GROMACS from the image, and sets it
+as `gmx_executable` in `config.yaml`. If `config.yaml` already exists,
+it prints the line to add yourself. Restart EasyShapes if it is open.
 
 ## Development Setup
 
