@@ -1,0 +1,50 @@
+# SPDX-FileCopyrightText: 2026 EasyScience contributors <https://github.com/easyscience>
+# SPDX-License-Identifier: BSD-3-Clause
+"""
+Copy shapespyer's asset library into the build.
+
+pixi run freeze runs this first. The asset index and its files come
+from shapespyer's main branch and go into build/LocalAssets. On a first
+start, the app copies them to where shapespyer's library keeps its
+downloads, so it works without GitLab.
+"""
+
+import hashlib
+import shutil
+import sys
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).resolve().parents[1]
+TARGET = ROOT / 'build' / 'LocalAssets'
+# Where the index's URLs point: the files of shapespyer's main branch
+RAW_PREFIX = 'https://gitlab.com/simnavi/shapespyer/-/raw/main/'
+
+
+def copy_assets(repo, target=TARGET):
+    """
+    Copy the asset index and its files from a checkout of shapespyer.
+
+    The index becomes remote_index.yml, and each file goes to
+    <type>/<name>/<file>, as the library downloads it. Stop if a URL
+    in the index doesn't point into the repository, or a file doesn't
+    match its hash: the app would then download the file again.
+    """
+    index_file = repo / 'assets' / 'index.yml'
+    index = yaml.safe_load(index_file.read_text(encoding='utf-8'))
+    shutil.rmtree(target, ignore_errors=True)
+    target.mkdir(parents=True)
+    shutil.copy2(index_file, target / 'remote_index.yml')
+    for asset_type, records in index.items():
+        for record in records:
+            folder = target / asset_type / record['name']
+            folder.mkdir(parents=True)
+            for file in record['remote']:
+                url = file['url']
+                if not url.startswith(RAW_PREFIX):
+                    sys.exit(f"Not a file of shapespyer's main branch: {url}")
+                source = repo / url.removeprefix(RAW_PREFIX)
+                if hashlib.sha256(source.read_bytes()).hexdigest() != file['hash']:
+                    sys.exit(f'{source} does not match its hash in the index')
+                shutil.copy2(source, folder / file['fname'])
