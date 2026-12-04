@@ -419,6 +419,9 @@ jobs:
             sed "s/@VERSION@/${TAG#v}/" "Installer/$script" > "installers/$script"
           done
 
+      - name: Add the ESS VISA setup script
+        run: cp Installer/setup-gmx-visa.sh installers/
+
       - name: Setup easyscience[bot]
         id: bot
         uses: ./.github/actions/setup-easyscience-bot

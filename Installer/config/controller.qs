@@ -31,10 +31,13 @@ function shapespyerDirs() {
     };
 }
 
+// Both modes: "Click Finish" instead of QtIFW's "Select Finish".
 // Uninstall: the Finished page's "run it" box, which QtIFW hides there,
 // offers to delete Shapespyer's default folders, unticked. Greyed when
 // config.yaml moves app_path: that folder is the user's to delete
 Controller.prototype.FinishedPageCallback = function () {
+    var page = gui.currentPageWidget();
+    page.FinishText.text = page.FinishText.text.replace("Select", "Click");
     if (!installer.isUninstaller())
         return;
     var dirs = shapespyerDirs();
@@ -46,8 +49,7 @@ Controller.prototype.FinishedPageCallback = function () {
     });
     if (!moved && !dataFolders.length)
         return;
-    var page = gui.currentPageWidget();
-    page.RunItCheckBox.text = "Also delete this data";
+    page.RunItCheckBox.text = "Delete Shapespyer assets and configuration";
     page.RunItCheckBox.checked = false;
     page.RunItCheckBox.enabled = !moved;
     page.RunItCheckBox.visible = true;

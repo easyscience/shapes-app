@@ -83,8 +83,9 @@ One line downloads the installer for your system and starts it.
 - To uninstall on Windows, use **Settings** › **Apps**. On macOS and
   Linux, run **Uninstall EasyShapes** in the installation folder.
 - Uninstalling keeps EasyShapes' data, including the projects saved in
-  its folder. To delete it too, tick **Also delete this data** on the
-  uninstaller's last page. Leave it unticked when you update.
+  its folder. To delete it too, tick **Delete Shapespyer assets and
+  configuration** on the uninstaller's last page. Leave it unticked when
+  you update.
 {% endif %}
 
 ## Installing with Pixi { #installing-with-pixi data-toc-label="Installing with Pixi" }
@@ -197,10 +198,31 @@ EasyShapes builds structures on its own. To equilibrate them
 - If your GROMACS program has another name or is not on `PATH` (for
   example `gmx_mpi`), set it in the Shapespyer `config.yaml`, in the
   settings folder listed under
-  [Uninstalling](#uninstalling-easyshapes-and-pixi):
+  [Uninstalling](#uninstalling-easyshapes-and-pixi). Create the file if
+  it isn't there:
   ```yaml
   gmx_executable: /path/to/gmx
   ```
+
+#### GROMACS on ESS VISA
+
+On ESS VISA, GROMACS runs only inside an Apptainer image, so EasyShapes
+can't find `gmx`. On each new ESS VISA instance, run this once in a
+terminal:
+
+{% if app_version == 'dev' %}
+Download `setup-gmx-visa.sh` from the latest release on the
+[GitHub Releases page](https://github.com/easyscience/shapes-app/releases),
+then run `bash setup-gmx-visa.sh`.
+{% else %}
+```txt
+curl -LsSf https://github.com/easyscience/shapes-app/releases/download/v{{ app_version }}/setup-gmx-visa.sh | bash
+```
+{% endif %}
+
+It creates `~/bin/gmx`, which runs GROMACS from the image, and sets it
+as `gmx_executable` in `config.yaml`. If `config.yaml` already exists,
+it prints the line to add yourself. Restart EasyShapes if it is open.
 
 ## Development Setup
 
