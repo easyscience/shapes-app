@@ -44,3 +44,45 @@ this: it moves packages past the versions `pixi.lock` pins.
 To remove the setup, delete the `shapes-app` folder. Projects and
 Shapespyer settings stay in their own folders, listed under
 [Where EasyShapes keeps your data](https://easyscience.github.io/shapes-app/latest/installation-and-setup/#where-easyshapes-keeps-your-data).
+
+## Working with an EasyApp branch
+
+By default the Pixi environment installs EasyApp from its `develop`
+branch on GitHub, at the commit that `pixi.lock` pins. Edits in your
+EasyApp clone don't reach `pixi run easyshapes-py`. There are three
+ways to try them.
+
+### QML only: Qt Creator or `easyshapes-qml`
+
+The Qt Creator project and the `easyshapes-qml` task read EasyApp
+straight from the clone next to shapes-app, so they show the branch
+checked out there. Both run the GUI with the mock backend, without
+Python. `easyshapes-qml` needs the `qml` program of a Qt installation
+on your `PATH`:
+
+```txt
+pixi run easyshapes-qml
+```
+
+### Python app with the local clone
+
+Install the clone into the Pixi environment:
+
+```txt
+pixi run python -m pip install --no-deps --editable ../EasyApp
+```
+
+`pixi run easyshapes-py` then uses the clone, with your edits, until
+`pixi.lock` changes or you run `pixi reinstall`. Both bring back the
+pinned EasyApp.
+
+### Python app with an EasyApp branch on GitHub
+
+Replace `@develop` with your branch in the `EasyApplication` line of
+`pyproject.toml`, then run `pixi install`. After each push to the
+branch, run `pixi update easyapplication`. If you commit this on a
+shapes-app branch, CI tests both branches together. Switch back to
+`@develop` before merging.
+
+When an EasyApp change is merged into its `develop`, move the pin with
+`pixi update easyapplication` and commit the changed `pixi.lock`.
