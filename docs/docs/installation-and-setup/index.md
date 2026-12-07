@@ -135,10 +135,9 @@ This section describes the simplest way to set up EasyShapes using
 
 <!-- prettier-ignore-end -->
 
-- Download EasyShapes and navigate into it. Until the first release, the
-  application is on the `develop` branch:
+- Download EasyShapes and navigate into it:
   ```txt
-  git clone --branch develop https://github.com/easyscience/shapes-app.git
+  git clone https://github.com/easyscience/shapes-app.git
   cd shapes-app
   ```
 - Install EasyShapes and everything it needs:
@@ -228,4 +227,4 @@ it prints the line to add yourself. Restart EasyShapes if it is open.
 
 To work on the EasyShapes code itself (tests, formatting,
 documentation), see the
-[Contributing Guidelines](https://github.com/easyscience/shapes-app/blob/develop/CONTRIBUTING.md).
+[Contributing Guidelines](https://github.com/easyscience/shapes-app/blob/master/CONTRIBUTING.md).

@@ -53,7 +53,7 @@ Citation details in various styles (e.g., APA, MLA) and formats (e.g.,
 BibTeX, JSON) are available on that Zenodo page.
 
 The **EasyShapes** application will get its own DOI on Zenodo with its
-first release.
+first full release.
 
 ## Contributing
 
@@ -71,7 +71,7 @@ the
 (A free GitHub account is required.)
 
 To contribute code, documentation, or tests, please see our
-[:material-account-plus: Contributing Guidelines](https://github.com/easyscience/shapes-app/blob/develop/CONTRIBUTING.md)
+[:material-account-plus: Contributing Guidelines](https://github.com/easyscience/shapes-app/blob/master/CONTRIBUTING.md)
 for detailed development instructions.
 
 ## Questions and Feedback
