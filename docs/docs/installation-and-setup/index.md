@@ -6,8 +6,7 @@ icon: material/cog-box
 
 {% set app_version = (vars.docs_version or 'dev').split('.post')[0] %}
 {% if app_version == 'dev' %}
-These are the docs of the development version. Installers exist only
-for releases, on the
+If you want to use one of the released installers, visit the
 [GitHub Releases page](https://github.com/easyscience/shapes-app/releases).
 To run the development version from its source code, see
 [DEVELOPMENT.md](https://github.com/easyscience/shapes-app/blob/develop/DEVELOPMENT.md).
