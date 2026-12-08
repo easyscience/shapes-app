@@ -40,6 +40,19 @@ To remove the setup, delete the `shapes-app` folder. Projects and
 Shapespyer settings stay in their own folders, listed under
 [Where EasyShapes keeps your data](https://easyscience.github.io/shapes-app/latest/installation-and-setup/#where-easyshapes-keeps-your-data).
 
+## GUI work in Qt Creator
+
+GUI layout work needs no Python. Qt Creator runs the QML with the mock
+backend: `Gui/Globals/BackendWrapper.qml` takes the mock from
+`Backends/` when the Python backend isn't there.
+
+1. With the Qt Online Installer, install Qt Creator and Qt 6.11, with
+   the **Qt Quick 3D** and **Qt Graphs** add-ons. 6.11 matches the
+   PySide6 version that `pixi.toml` pins.
+2. In Qt Creator, open `src/easyshapes_app.qmlproject` and choose the
+   Qt 6.11 kit.
+3. Run the project. It starts `src/easyshapes_app/main.qml`.
+
 ## Working with an EasyApp branch
 
 By default the Pixi environment installs EasyApp from its `develop`
