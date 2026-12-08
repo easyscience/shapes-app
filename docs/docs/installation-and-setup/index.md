@@ -134,8 +134,7 @@ It creates `~/bin/gmx`, which runs GROMACS from the image, and sets it
 as `gmx_executable` in `config.yaml`. If `config.yaml` already exists,
 it prints the line to add yourself. Restart EasyShapes if it is open.
 
-## Development Setup
+## Development setup
 
-To work on the EasyShapes code itself (tests, formatting,
-documentation), see the
-[Contributing Guidelines](https://github.com/easyscience/shapes-app/blob/master/CONTRIBUTING.md).
+To run EasyShapes from its source code or work on it, see
+[DEVELOPMENT.md](https://github.com/easyscience/shapes-app/blob/master/DEVELOPMENT.md).
