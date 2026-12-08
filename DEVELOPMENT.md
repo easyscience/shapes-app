@@ -94,3 +94,45 @@ shapes-app branch, CI tests both branches together. Switch back to
 
 When an EasyApp change is merged into its `develop`, move the pin with
 `pixi update easyapplication` and commit the changed `pixi.lock`.
+
+## shapespyer
+
+The app installs shapespyer from PyPI, at the version that
+`pyproject.toml` names. There are two ways to try a shapespyer change
+in the app.
+
+With a local clone, install it into the Pixi environment the same way
+as an EasyApp clone:
+
+```txt
+pixi run python -m pip install --no-deps --editable ../shapespyer
+```
+
+With a branch on GitLab, replace `shapespyer~=…` in `pyproject.toml`
+with
+`shapespyer @ git+https://gitlab.com/simnavi/shapespyer.git@<branch>`
+and run `pixi install`. To get new commits from the branch, clear
+Pixi's PyPI cache first, then update:
+
+```txt
+pixi clean cache --pypi
+pixi update shapespyer
+```
+
+The shapespyer repository is large, so each of these installs
+downloads it again and takes a while. Clearing the cache also removes
+the cached wheels of other packages, which then download again too.
+Switch back to a released version before merging.
+
+shapespyer itself is developed with uv, not Pixi. Its setup is in
+[dev_docs/shapespyer.md](https://gitlab.com/simnavi/shapespyer/-/blob/main/dev_docs/shapespyer.md).
+
+## Building the app locally
+
+```txt
+pixi run freeze
+```
+
+This builds the app with PyInstaller into `dist/easyshapes/`. It first
+copies shapespyer's assets into the build from a sparse clone of
+shapespyer's `main` branch, so it needs Git and internet.
