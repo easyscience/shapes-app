@@ -11,17 +11,17 @@ If you want to use one of the released installers, visit the
 To run the development version from its source code, see
 [DEVELOPMENT.md](https://github.com/easyscience/shapes-app/blob/develop/DEVELOPMENT.md).
 {% else %}
-- [Windows
-  (64-bit)](https://github.com/easyscience/shapes-app/releases/download/v{{
+- Windows (64-bit):
+  [EasyShapes-{{ app_version }}-windows-x86_64.exe](https://github.com/easyscience/shapes-app/releases/download/v{{
   app_version }}/EasyShapes-{{ app_version }}-windows-x86_64.exe). If
   Windows shows "Windows protected your PC", select **More info**, then
   **Run anyway**.
-- [macOS
-  14](https://github.com/easyscience/shapes-app/releases/download/v{{
+- macOS 14:
+  [EasyShapes-{{ app_version }}-macos-arm64.dmg](https://github.com/easyscience/shapes-app/releases/download/v{{
   app_version }}/EasyShapes-{{ app_version }}-macos-arm64.dmg). Open the
   `.dmg`, then the installer inside it.
-- [Linux (x86-64, Ubuntu
-  22.04+)](https://github.com/easyscience/shapes-app/releases/download/v{{
+- Linux (x86-64, Ubuntu 22.04+):
+  [EasyShapes-{{ app_version }}-linux-x86_64.zip](https://github.com/easyscience/shapes-app/releases/download/v{{
   app_version }}/EasyShapes-{{ app_version }}-linux-x86_64.zip). Unzip
   the `.zip`, then run the `.run` file inside it.
 
