@@ -1,0 +1,1835 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://easyscience.github.io/shapes-app/0.1.0.post1/tutorials/mlv/">
+      
+      
+        <link rel="prev" href="../">
+      
+      
+        <link rel="next" href="../sds-ball/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Multilamellar Vesicle - EasyShapes Application</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Mulish:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Mulish";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_markdown_exec_pyodide.css">
+    
+      <link rel="stylesheet" href="../../assets/_markdown_exec_ansi.css">
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/extra.css">
+    
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#multilamellar-vesicle" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="EasyShapes Application" class="md-header__button md-logo" aria-label="EasyShapes Application" data-md-component="logo">
+      
+<img
+  id="logo_light_mode"
+  src="../../assets/images/logo_light.svg"
+  alt="logo"
+/>
+<img
+  id="logo_dark_mode"
+  src="../../assets/images/logo_dark.svg"
+  alt="logo"
+/>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            EasyShapes Application
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Multilamellar Vesicle
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M178.2-10.1c7.4-3.1 15.8-2.2 22.5 2.2l87.8 58.2 87.8-58.2c6.7-4.4 15.1-5.2 22.5-2.2S411.4-.5 413 7.3l20.9 103.2 103.2 20.9c7.8 1.6 14.4 7 17.4 14.3s2.2 15.8-2.2 22.5L494.1 256l58.2 87.8c4.4 6.7 5.2 15.1 2.2 22.5s-9.6 12.8-17.4 14.3l-103.3 20.8L413 504.7c-1.6 7.8-7 14.4-14.3 17.4s-15.8 2.2-22.5-2.2l-87.8-58.2-87.8 58.2c-6.7 4.4-15.1 5.2-22.5 2.2s-12.8-9.6-14.3-17.4L143 401.4 39.7 380.5c-7.8-1.6-14.4-7-17.4-14.3s-2.2-15.8 2.2-22.5L82.7 256l-58.2-87.8c-4.4-6.7-5.2-15.1-2.2-22.5s9.6-12.8 17.4-14.3L143 110.6 163.9 7.3c1.6-7.8 7-14.4 14.3-17.4M207.6 256a80.4 80.4 0 1 1 160.8 0 80.4 80.4 0 1 1-160.8 0m208.8 0a128.4 128.4 0 1 0-256.8 0 128.4 128.4 0 1 0 256.8 0"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256c68.8 0 131.3-27.2 177.3-71.4 7.3-7 9.4-17.9 5.3-27.1s-13.7-14.9-23.8-14.1c-4.9.4-9.8.6-14.8.6-101.6 0-184-82.4-184-184 0-72.1 41.5-134.6 102.1-164.8 9.1-4.5 14.3-14.3 13.1-24.4s-8.6-18.3-18.5-20.5C294.4 2.2 275.4 0 256 0"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Share" aria-label="Share" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/easyscience/shapes-app" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="EasyShapes Application" class="md-nav__button md-logo" aria-label="EasyShapes Application" data-md-component="logo">
+      
+<img
+  id="logo_light_mode"
+  src="../../assets/images/logo_light.svg"
+  alt="logo"
+/>
+<img
+  id="logo_dark_mode"
+  src="../../assets/images/logo_dark.svg"
+  alt="logo"
+/>
+
+    </a>
+    EasyShapes Application
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/easyscience/shapes-app" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../introduction/" class="md-nav__link ">
+              
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 22c5.5 0 10-4.5 10-10S17.5 2 12 2 2 6.5 2 12s4.5 10 10 10M11 7h2v2h-2zm3 10h-4v-2h1v-2h-1v-2h3v4h1z"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+    Introduction
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Introduction
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../installation-and-setup/" class="md-nav__link ">
+              
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17.25 12c0 .23-.02.46-.05.68l1.48 1.16c.13.11.17.29.08.45l-1.4 2.42c-.09.15-.27.21-.43.15l-1.74-.7c-.36.28-.76.51-1.19.69l-.25 1.85c-.03.17-.18.3-.35.3h-2.8c-.17 0-.32-.13-.35-.3L10 16.85c-.44-.18-.83-.41-1.19-.69l-1.74.7c-.16.06-.34 0-.43-.15l-1.4-2.42a.35.35 0 0 1 .08-.45l1.48-1.16c-.03-.22-.05-.45-.05-.68s.02-.46.05-.68l-1.48-1.16a.35.35 0 0 1-.08-.45l1.4-2.42c.09-.16.27-.22.43-.16l1.74.71c.36-.28.75-.52 1.19-.69l.25-1.86c.03-.16.18-.29.35-.29h2.8c.17 0 .32.13.35.29L14 7.15c.43.17.83.41 1.19.69l1.74-.71c.16-.06.34 0 .43.16l1.4 2.42c.09.15.05.34-.08.45l-1.48 1.16c.03.22.05.45.05.68M19 3H5c-1.11 0-2 .89-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2m-7 7c-1.11 0-2 .89-2 2a2 2 0 0 0 2 2 2 2 0 0 0 2-2 2 2 0 0 0-2-2"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation & Setup
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Installation & Setup
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../user-guide/" class="md-nav__link ">
+              
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 21.5c-1.35-.85-3.8-1.5-5.5-1.5-1.65 0-3.35.3-4.75 1.05-.1.05-.15.05-.25.05-.25 0-.5-.25-.5-.5V6c.6-.45 1.25-.75 2-1 1.11-.35 2.33-.5 3.5-.5 1.95 0 4.05.4 5.5 1.5 1.45-1.1 3.55-1.5 5.5-1.5 1.17 0 2.39.15 3.5.5.75.25 1.4.55 2 1v14.6c0 .25-.25.5-.5.5-.1 0-.15 0-.25-.05-1.4-.75-3.1-1.05-4.75-1.05-1.7 0-4.15.65-5.5 1.5M12 8v11.5c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5V7c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5m1 3.5c1.11-.68 2.6-1 4.5-1 .91 0 1.76.09 2.5.28V9.23c-.87-.15-1.71-.23-2.5-.23q-2.655 0-4.5.84zm4.5.17c-1.71 0-3.21.26-4.5.79v1.69c1.11-.65 2.6-.99 4.5-.99 1.04 0 1.88.08 2.5.24v-1.5c-.87-.16-1.71-.23-2.5-.23m2.5 2.9c-.87-.16-1.71-.24-2.5-.24-1.83 0-3.33.27-4.5.8v1.69c1.11-.66 2.6-.99 4.5-.99 1.04 0 1.88.08 2.5.24z"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+    User Guide
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    User Guide
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/project/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M0 64c0-17.7 14.3-32 32-32h448c17.7 0 32 14.3 32 32v32c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zm32 112h448v240c0 35.3-28.7 64-64 64H96c-35.3 0-64-28.7-64-64zm152 64c-13.3 0-24 10.7-24 24s10.7 24 24 24h144c13.3 0 24-10.7 24-24s-10.7-24-24-24z"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+    Project
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/sample-model/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M342.6 9.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l9.4 9.3L28.1 342.6C10.1 360.6 0 385 0 410.5v5.5c0 53 43 96 96 96h5.5c25.5 0 49.9-10.1 67.9-28.1L448 205.3l9.4 9.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160zM205.3 256 352 109.3l50.7 50.7-96 96H205.2z"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+    Sample Model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/analysis/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M176 0c-26.5 0-48 21.5-48 48v208c0 26.5 21.5 48 48 48h64c26.5 0 48-21.5 48-48v-64h32c70.7 0 128 57.3 128 128s-57.3 128-128 128H32c-17.7 0-32 14.3-32 32s14.3 32 32 32h448c17.7 0 32-14.3 32-32s-14.3-32-32-32h-16.9c30.4-34 48.9-78.8 48.9-128 0-106-86-192-192-192h-32V48c0-26.5-21.5-48-48-48zm-56 352c-13.3 0-24 10.7-24 24s10.7 24 24 24h176c13.3 0 24-10.7 24-24s-10.7-24-24-24z"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/summary/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M311.4 32h8.6c35.3 0 64 28.7 64 64v352c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V96c0-35.3 28.7-64 64-64h8.6c11-19.1 31.7-32 55.4-32h128c23.7 0 44.4 12.9 55.4 32M248 112c13.3 0 24-10.7 24-24s-10.7-24-24-24H136c-13.3 0-24 10.7-24 24s10.7 24 24 24zM128 256a32 32 0 1 0-64 0 32 32 0 1 0 64 0m32 0c0 13.3 10.7 24 24 24h112c13.3 0 24-10.7 24-24s-10.7-24-24-24H184c-13.3 0-24 10.7-24 24m0 128c0 13.3 10.7 24 24 24h112c13.3 0 24-10.7 24-24s-10.7-24-24-24H184c-13.3 0-24 10.7-24 24m-64 32a32 32 0 1 0 0-64 32 32 0 1 0 0 64"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+    Summary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 3 1 9l11 6 9-4.91V17h2V9M5 13.18v4L12 21l7-3.82v-4L12 17z"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tutorials
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multilamellar Vesicle
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multilamellar Vesicle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-goal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The goal
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#before-you-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Before you start
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#create-the-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Create the project
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#choose-the-shape" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choose the shape
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#add-the-components" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Add the components
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#set-the-lamellae" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Set the lamellae
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#assemble" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Assemble
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#save-the-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Save the project
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#restrain-heads-and-tail-ends" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Restrain heads and tail ends
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Restrain heads and tail ends">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#find-the-atoms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Find the atoms
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#check-them-in-the-topology-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Check them in the topology file
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#add-the-restraints" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Add the restraints
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#two-ways-to-restrain" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Two ways to restrain
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#set-the-temperature" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Set the temperature
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#choose-per-atom-restraints" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choose per-atom restraints
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#save-again" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Save again
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sds-ball/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SDS Ball
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-goal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The goal
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#before-you-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Before you start
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#create-the-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Create the project
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#choose-the-shape" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choose the shape
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#add-the-components" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Add the components
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#set-the-lamellae" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Set the lamellae
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#assemble" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Assemble
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#save-the-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Save the project
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#restrain-heads-and-tail-ends" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Restrain heads and tail ends
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Restrain heads and tail ends">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#find-the-atoms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Find the atoms
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#check-them-in-the-topology-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Check them in the topology file
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#add-the-restraints" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Add the restraints
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#two-ways-to-restrain" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Two ways to restrain
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#set-the-temperature" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Set the temperature
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#choose-per-atom-restraints" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choose per-atom restraints
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#save-again" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Save again
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+
+
+
+
+                  
+
+
+  
+  
+
+
+<h1 id="multilamellar-vesicle">Multilamellar Vesicle</h1>
+<h2 id="the-goal">The goal</h2>
+<p>Build a dry multilamellar vesicle of POPC and cholesterol, 70 : 30, with
+two lamellae. Then prepare it for equilibration: restrain the lipids and
+set the temperature.</p>
+<p>The spacing comes from neutron scattering on POPC vesicles. The lamellae
+repeat every 6.4 nm in pure POPC (Holme et al., ACS Cent. Sci. 2018,
+<a href="https://doi.org/10.1021/acscentsci.8b00286">10.1021/acscentsci.8b00286</a>),
+and 30 mol% cholesterol adds 0.23 nm (Utterström et al., Bioconjugate
+Chem. 2022,
+<a href="https://doi.org/10.1021/acs.bioconjchem.2c00115">10.1021/acs.bioconjchem.2c00115</a>).
+So the lamellae here repeat every 6.6 nm: a bilayer of about 4 nm and
+2.6 nm of space for water.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Lamella 1</th>
+<th>Lamella 2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rmin, nm</td>
+<td>3.0</td>
+<td>9.6</td>
+</tr>
+<tr>
+<td>Inner dmin, nm</td>
+<td>0.65</td>
+<td>0.65</td>
+</tr>
+<tr>
+<td>Outer dmin, nm</td>
+<td>0.85</td>
+<td>0.85</td>
+</tr>
+<tr>
+<td>Shell thickness, nm</td>
+<td>4.0</td>
+<td>4.0</td>
+</tr>
+<tr>
+<td>POPC : CHL</td>
+<td>70 : 30</td>
+<td>70 : 30</td>
+</tr>
+</tbody>
+</table>
+<p>The dmins give the two-tail lipids more room than the default 0.5 nm.
+The result holds 3,600 POPC and 1,543 cholesterol molecules in a 28.5 nm
+box.</p>
+<p>The vesicle stays dry, so this tutorial needs no GROMACS. Running the
+equilibration needs water and GROMACS;
+<a href="../sds-ball/">Tutorial 2</a> shows a run.</p>
+<h2 id="before-you-start">Before you start</h2>
+<ul>
+<li>Install EasyShapes, see
+  <a href="../../installation-and-setup/">Installation &amp; Setup</a>.</li>
+<li>GROMACS is not needed. The status bar may show "gmx not found".</li>
+<li>A laptop is enough. The assembly takes a few minutes.</li>
+</ul>
+<h2 id="create-the-project">Create the project</h2>
+<ol>
+<li>On the Home page, click <strong>Start</strong>. The Project page opens.</li>
+<li>Click <strong>Create a new project</strong>.</li>
+<li>In the <strong>Create project</strong> dialog, set <strong>Name</strong> to <code>MLV</code> and click
+   <strong>OK</strong>. An empty <strong>Location</strong> saves the project in the default
+   projects folder.</li>
+<li>Click <strong>Continue</strong>. The Sample Model page opens.</li>
+</ol>
+<h2 id="choose-the-shape">Choose the shape</h2>
+<p>On the Sample Model page, in <strong>Basic controls</strong> › <strong>Model Definition</strong>:</p>
+<ol>
+<li>Set <strong>Shape</strong> to Vesicle.</li>
+<li>Keep <strong>Type</strong> at Discrete.</li>
+</ol>
+<p>The <strong>Vesicle Structure Definition</strong> and <strong>Lamellae</strong> groups appear.</p>
+<h2 id="add-the-components">Add the components</h2>
+<p>In <strong>Basic controls</strong> › <strong>Components</strong>:</p>
+<ol>
+<li>Click <strong>Load component(s)</strong>.</li>
+<li>In the list, click POPC, then Ctrl+click CHL. Click <strong>OK</strong>.</li>
+</ol>
+<p>The table shows POPC and CHL.</p>
+<p><img alt="Components group, Load component(s) boxed" src="img/tutorial-mlv-components-light.png#only-light" />
+<img alt="Components group, Load component(s) boxed" src="img/tutorial-mlv-components-dark.png#only-dark" /></p>
+<h2 id="set-the-lamellae">Set the lamellae</h2>
+<p>In <strong>Basic controls</strong> › <strong>Lamellae</strong>:</p>
+<ol>
+<li>Click <strong>Add lamella</strong>. The table now has two rows.</li>
+<li>In row 1, set <strong>Rmin, nm</strong> to 3, <strong>Inner dmin, nm</strong> to 0.65, <strong>Outer
+   dmin, nm</strong> to 0.85 and <strong>Shell thickness, nm</strong> to 4.</li>
+<li>In row 2, set the same values, but <strong>Rmin, nm</strong> to 9.6.</li>
+<li>Select row 1. In the <strong>Fractions</strong> table below, set the <strong>Mole
+   ratio</strong> of POPC to 70 and of CHL to 30.</li>
+<li>Select row 2 and set the same ratios.</li>
+</ol>
+<p>The main area's <strong>Shape</strong> tab shows both lamellae, each with "shell 4.00
+nm".</p>
+<p><img alt="Lamellae group, Add lamella boxed" src="img/tutorial-mlv-lamellae-light.png#only-light" />
+<img alt="Lamellae group, Add lamella boxed" src="img/tutorial-mlv-lamellae-dark.png#only-dark" /></p>
+<h2 id="assemble">Assemble</h2>
+<p>Click <strong>Assemble</strong>, below the groups. The main area switches to the
+<strong>Structure</strong> tab and shows the progress. It takes a few minutes.</p>
+<div class="admonition info">
+<p class="admonition-title">While it assembles</p>
+<p>Shapespyer places the molecules ring by ring on each leaflet's
+sphere, at least dmin apart, and then writes the structure file.</p>
+<p>The library's POPC is straight and about 2.95 nm long. Two of them
+don't fit in a 4 nm shell, so the leaflets start overlapping. During
+equilibration the tails bend and get shorter, and the bilayer
+settles near the measured thickness.</p>
+<p>The 2.6 nm between the lamellae is where water goes when the vesicle
+is solvated.</p>
+</div>
+<p><img alt="Structure tab with the assembled vesicle" src="img/tutorial-mlv-structure-light.png#only-light" />
+<img alt="Structure tab with the assembled vesicle" src="img/tutorial-mlv-structure-dark.png#only-dark" /></p>
+<h2 id="save-the-project">Save the project</h2>
+<p>Press Ctrl+S, or click <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M15 9H5V5h10m-3 14a3 3 0 0 1-3-3 3 3 0 0 1 3-3 3 3 0 0 1 3 3 3 3 0 0 1-3 3m5-16H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V7z"/></svg></span> at the top left. The
+first save creates the project folder and copies the files of the
+components and of the configuration into it. Save before you edit any
+file: until then, <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20.71 7.04c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.37-.39-1.02-.39-1.41 0l-1.84 1.83 3.75 3.75M3 17.25V21h3.75L17.81 9.93l-3.75-3.75z"/></svg></span> opens the asset library's own file,
+and a change there reaches every new project.</p>
+<h2 id="restrain-heads-and-tail-ends">Restrain heads and tail ends</h2>
+<p>During equilibration, position restraints hold chosen atoms near
+reference positions while everything else relaxes. Here each lipid's
+head and one tail end are restrained. That keeps the molecules pointing
+outward and the leaflets in place. Restrain only one tail: two
+restrained tails can cause more clashes in a packed lamella.</p>
+<p>The library's POPC and cholesterol have no restraints. You add them to
+each component's topology file (<code>.itp</code>).</p>
+<h3 id="find-the-atoms">Find the atoms</h3>
+<p>On the Sample Model page, open the main area's <strong>Components</strong> tab and
+pick POPC in <strong>Component</strong>. Hover over an atom to see its number and
+element, for example <code>19 (P)</code>. Click an atom to keep its label.</p>
+<p>The viewer counts atoms from 0, and the <code>.itp</code> file counts from 1, so
+add 1 to the viewer's number. The viewer shows the element, not the
+atom's name.</p>
+<ul>
+<li>POPC: the phosphorus shows <code>19 (P)</code>, so it is atom 20. The last carbon
+  of the longer tail shows <code>87 (C)</code>, so it is atom 88.</li>
+<li>Cholesterol: the only oxygen shows <code>2 (O)</code>, so it is atom 3. The tail
+  ends in two carbons, C26 and C27. This tutorial uses C27, which shows
+  <code>70 (C)</code>, so it is atom 71.</li>
+</ul>
+<p><img alt="Components tab with POPC, its phosphorus label boxed" src="img/tutorial-mlv-atoms-light.png#only-light" />
+<img alt="Components tab with POPC, its phosphorus label boxed" src="img/tutorial-mlv-atoms-dark.png#only-dark" /></p>
+<h3 id="check-them-in-the-topology-file">Check them in the topology file</h3>
+<p>In <strong>Advanced controls</strong> › <strong>Components Files</strong>, set <strong>Select
+component</strong> to POPC. Click <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20.71 7.04c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.37-.39-1.02-.39-1.41 0l-1.84 1.83 3.75 3.75M3 17.25V21h3.75L17.81 9.93l-3.75-3.75z"/></svg></span> next to <code>POPC_DLF.itp</code>. It
+opens in your system's default app for <code>.itp</code> files. If the system asks
+which app to use, pick a text editor such as Notepad.</p>
+<p>You saved the project, so this is its own copy of the file.</p>
+<p><img alt="Components Files group, Select component boxed" src="img/tutorial-mlv-components-files-light.png#only-light" />
+<img alt="Components Files group, Select component boxed" src="img/tutorial-mlv-components-files-dark.png#only-dark" /></p>
+<p>Near the top of the file, the <code>[ atoms ]</code> list has one line per atom of
+the molecule. It came with the component from the asset library:
+DL_FIELD made it for the CHARMM36 force field. The first column, <code>nr</code>,
+is the atom's number, and the fifth, <code>atom</code>, is its name:</p>
+<div class="language-text highlight"><pre><span></span><code>[ atoms ]
+; nr   type   resnr   residu    atom    cgnr    charge    mass
+    1      NTL    1 POPC    N     1  -0.6000000   14.0067
+...
+   20       PL    1 POPC    P    20   1.5000000   30.9740
+...
+   88     CTL3    1 POPC C218    88  -0.2700000   12.0110
+</code></pre></div>
+<p>So atom 20 is P, the head, and atom 88 is C218, the end of the oleoyl
+tail.</p>
+<p>A <code>;</code> starts a comment: GROMACS ignores the rest of the line. The second
+line is a comment that names the columns, as a reminder for you.</p>
+<h3 id="add-the-restraints">Add the restraints</h3>
+<p>At the end of <code>POPC_DLF.itp</code>, add these lines and save the file:</p>
+<div class="language-text highlight"><pre><span></span><code>#ifdef POSRES
+[ position_restraints ]
+;  ai  funct  fcx            fcy            fcz
+   20      1  POSRES_FC_LIP  POSRES_FC_LIP  POSRES_FC_LIP   ; P, head
+   88      1  POSRES_FC_LIP  POSRES_FC_LIP  POSRES_FC_LIP   ; C218, tail end
+#endif
+</code></pre></div>
+<p>Then set <strong>Select component</strong> to CHL, open <code>CHL.itp</code> the same way, and
+add at its end:</p>
+<div class="language-text highlight"><pre><span></span><code>#ifdef POSRES
+[ position_restraints ]
+;  ai  funct  fcx            fcy            fcz
+    3      1  POSRES_FC_LIP  POSRES_FC_LIP  POSRES_FC_LIP   ; O3, head
+   71      1  POSRES_FC_LIP  POSRES_FC_LIP  POSRES_FC_LIP   ; C27, tail end
+#endif
+</code></pre></div>
+<p>What the lines mean:</p>
+<ul>
+<li><code>#ifdef POSRES</code> … <code>#endif</code> – GROMACS reads the block only in the
+  stages whose <code>.mdp</code> file defines <code>POSRES</code>: <code>equil1</code> to <code>equil4</code>. The
+  energy minimisation, <code>equil0</code>, and the last stages, <code>equil5</code> and
+  <code>equil6</code>, run without restraints.</li>
+<li><code>ai</code> – the atom's number from <code>[ atoms ]</code>.</li>
+<li><code>funct</code> – 1 is a harmonic spring that pulls the atom back to its
+  reference position.</li>
+<li><code>fcx</code>, <code>fcy</code>, <code>fcz</code> – the spring's force constant along x, y and z.
+  <code>POSRES_FC_LIP</code> is a name; each stage's <code>.mdp</code> file gives its value:
+  200, 100, 50 and 20 kJ mol⁻¹ nm⁻². The springs get weaker stage by
+  stage.</li>
+<li><code>; P, head</code> – a comment that says which atom the line holds.</li>
+</ul>
+<h3 id="two-ways-to-restrain">Two ways to restrain</h3>
+<p>The reference position, where a spring pulls to, depends on <strong>Restrain
+to box centre</strong> on the Analysis page, in <strong>Basic controls</strong> ›
+<strong>Equilibration</strong>:</p>
+<ul>
+<li>Unticked – each atom is held where it is when the stage starts. This
+  tutorial uses this way.</li>
+<li>Ticked – the reference of every restrained atom is the centre of the
+  box.</li>
+</ul>
+<p>Each way goes with its own <code>funct</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Restrain to box centre</th>
+<th>funct</th>
+<th>What it does</th>
+<th>Use it for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unticked</td>
+<td>1, harmonic</td>
+<td>Pulls each atom back to its position at the start of the stage</td>
+<td>Any shape, any number of lamellae</td>
+</tr>
+<tr>
+<td>Unticked</td>
+<td>2, flat-bottom, small radius</td>
+<td>Lets each atom move freely up to the radius from its start; pulls it back beyond</td>
+<td>A start that is nearly right but needs room</td>
+</tr>
+<tr>
+<td>Ticked</td>
+<td>2, flat-bottom, sphere radius</td>
+<td>Lets each atom move freely within the radius of the box centre; pulls it back beyond. A negative radius keeps the atom outside instead</td>
+<td>A vesicle with one lamella, or a ball</td>
+</tr>
+<tr>
+<td>Ticked</td>
+<td>1, harmonic</td>
+<td>Pulls every restrained atom to the centre of the box</td>
+<td>Nothing: don't combine these</td>
+</tr>
+</tbody>
+</table>
+<p>A flat-bottom line has the columns <code>ai</code>, <code>funct</code> (2), <code>g</code> (1 for a
+sphere), <code>r</code> (the radius, nm) and <code>k</code> (the force constant). Two lines
+for one atom, one with a positive and one with a negative radius, keep
+it in a spherical shell. For example, for a cholesterol head between 4.5
+and 8.5 nm from the centre of a vesicle with one lamella:</p>
+<div class="language-text highlight"><pre><span></span><code>;  ai  funct  g     r   k
+    1      2  1   8.5   POSRES_FC_LIP   ; within 8.5 nm of the centre
+    1      2  1  -4.5   POSRES_FC_LIP   ; at least 4.5 nm from it
+</code></pre></div>
+<p>This tutorial can't use the shell way. One <code>.itp</code> file holds the
+restraints for every POPC, in both lamellae, so one set of radii can't
+fit two lamellae at different distances from the centre.</p>
+<h2 id="set-the-temperature">Set the temperature</h2>
+<ol>
+<li>On the Sample Model page, click <strong>Continue</strong>. The Analysis page
+   opens.</li>
+<li>In <strong>Advanced controls</strong> › <strong>Configuration Files</strong>, click
+   <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20.71 7.04c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.37-.39-1.02-.39-1.41 0l-1.84 1.83 3.75 3.75M3 17.25V21h3.75L17.81 9.93l-3.75-3.75z"/></svg></span> next to <code>equil1.mdp</code>.</li>
+<li>Change <code>ref_t</code> from 310 to 298.15 (25 °C, the temperature of the
+   measurements) and save the file.</li>
+<li>Do the same in <code>equil2.mdp</code> to <code>equil6.mdp</code>.</li>
+</ol>
+<p><img alt="Configuration Files group with the .mdp files" src="../../user-guide/img/analysis-advanced-configuration-files-light.png#only-light" />
+<img alt="Configuration Files group with the .mdp files" src="../../user-guide/img/analysis-advanced-configuration-files-dark.png#only-dark" /></p>
+<p><code>equil0.mdp</code> is the energy minimisation: it has no temperature.</p>
+<p>In <code>equil1.mdp</code> to <code>equil5.mdp</code>, the lines look like this:</p>
+<div class="language-text highlight"><pre><span></span><code>tcoupl                  = berendsen
+tc_grps                 = SYSTEM
+tau_t                   = 1.0
+ref_t                   = 310
+</code></pre></div>
+<p>After the change:</p>
+<div class="language-text highlight"><pre><span></span><code>tcoupl                  = berendsen
+tc_grps                 = SYSTEM
+tau_t                   = 1.0
+ref_t                   = 298.15
+</code></pre></div>
+<p><code>equil6.mdp</code> has two <code>ref_t</code> lines. Change only the one without <code>;</code> at
+the start. The other one is a comment:</p>
+<div class="language-text highlight"><pre><span></span><code>;tcoupl                  = berendsen
+;tc_grps                 = SYSTEM
+;tau_t                   = 1.0
+;ref_t                   = 310
+;
+tcoupl                  = nose-hoover ;berendsen
+tc_grps                 = SYSTEM
+tau_t                   = 1.0
+ref_t                   = 298.15
+</code></pre></div>
+<p>The <code>;berendsen</code> after <code>nose-hoover</code> is also a comment: an older choice,
+kept as a note.</p>
+<p>The other settings in these files, such as the pressure coupling, are
+already right.</p>
+<h2 id="choose-per-atom-restraints">Choose per-atom restraints</h2>
+<p>On the Analysis page, in <strong>Basic controls</strong> › <strong>Equilibration</strong>, leave
+<strong>Restrain to box centre</strong> unticked.</p>
+<p><img alt="Equilibration group, Restrain to box centre boxed" src="img/tutorial-mlv-equilibration-light.png#only-light" />
+<img alt="Equilibration group, Restrain to box centre boxed" src="img/tutorial-mlv-equilibration-dark.png#only-dark" /></p>
+<p>Don't click <strong>Equilibrate</strong>: the vesicle has no water, and the run needs
+GROMACS.</p>
+<h2 id="save-again">Save again</h2>
+<p>Press Ctrl+S again. The project folder now holds the vesicle, the
+restraints and the temperatures.</p>
+<h2 id="next">Next</h2>
+<p>The vesicle needs water before it can be equilibrated.
+<a href="../sds-ball/">Tutorial 2</a> shows how to add a buffer, run the
+equilibration and calculate a scattering curve, with a ball of SDS.</p>
+<!-- prettier-ignore-start -->
+
+<!-- prettier-ignore-end -->
+
+
+
+
+
+
+
+
+
+
+
+
+                
+
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Previous: Tutorials">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Tutorials
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../sds-ball/" class="md-footer__link md-footer__link--next" aria-label="Next: SDS Ball">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                SDS Ball
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      © 2025-2026 EasyShapes
+    </div>
+  
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://easyscience.org" target="_blank" rel="noopener" title="EasyScience Framework Webpage" class="md-social__link">
+      <?xml version="1.0" encoding="utf-8"?>
+<svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" xmlns:bx="https://boxy-svg.com" width="512px" height="512px">
+  <defs>
+    <bx:grid x="0" y="0" width="190" height="80"/>
+    <bx:export>
+      <bx:file format="png" href="#object-0"/>
+    </bx:export>
+  </defs>
+  <g transform="matrix(2.462243, 0, 0, 2.462243, 17.858936, 23.602793)" id="object-0">
+    <path d="M 105.231 171.894 C 103.15 172.113 101.061 171.78 98.99 170.951 C 96.919 170.113 94.865 168.781 92.854 166.991 C 90.844 165.201 88.877 162.965 86.979 160.329 C 85.081 157.693 83.25 154.647 81.516 151.26 C 79.781 147.873 78.14 144.124 76.62 140.081 C 75.101 136.047 73.7 131.7 72.447 127.106 C 71.193 122.512 69.937 116.691 69.001 111.651 M 68.191 48.5 C 68.634 45.909 68.914 44.472 69.905 40.789 C 70.898 37.115 72.056 33.765 73.363 30.782 C 74.672 27.809 76.131 25.212 77.725 23.044 C 79.32 20.875 81.052 19.145 82.904 17.904 C 84.757 16.654 86.731 15.893 88.812 15.675 C 90.891 15.456 92.98 15.79 95.052 16.628 C 97.122 17.456 99.176 18.788 101.187 20.578 C 103.197 22.368 105.165 24.604 107.063 27.24 C 108.961 29.886 110.791 32.922 112.525 36.309 C 114.261 39.706 115.901 43.445 117.421 47.489 C 118.941 51.532 120.341 55.869 121.594 60.464 C 122.848 65.058 123.955 69.898 124.891 74.938 C 125.828 79.988 126.592 85.227 127.158 90.617 C 127.725 96.007 128.068 101.301 128.2 106.425 C 128.332 111.549 128.256 116.514 127.985 121.269 C 127.714 126.023 127.247 130.567 126.6 134.828 C 125.954 139.099 125.129 143.107 124.136 146.781 C 123.144 150.454 121.986 153.814 120.678 156.787 C 119.37 159.76 117.91 162.357 116.316 164.525 C 114.721 166.694 112.989 168.424 111.138 169.675 C 109.284 170.915 107.31 171.676 105.231 171.894 M 165.627 135.049 C 164.55 136.843 163.02 138.306 161.091 139.448 C 159.162 140.591 156.838 141.414 154.172 141.927 C 151.506 142.44 148.499 142.642 145.209 142.546 C 141.917 142.45 138.342 142.053 134.538 141.367 C 130.734 140.68 126.703 139.705 122.499 138.449 C 118.295 137.195 113.92 135.66 109.431 133.857 C 104.939 132.053 100.334 129.98 95.669 127.648 C 91.003 125.316 86.28 122.725 81.553 119.885 C 76.826 117.045 72.321 114.09 68.072 111.066 C 63.823 108.042 59.83 104.948 56.13 101.83 C 52.429 98.713 49.019 95.57 45.939 92.448 C 42.857 89.325 40.102 86.223 37.713 83.188 C 35.316 80.149 33.295 77.183 31.657 74.317 C 30.027 71.457 28.797 68.709 27.999 66.115 C 27.202 63.52 26.836 61.081 26.935 58.839 C 27.042 56.602 27.614 54.563 28.691 52.77 C 29.769 50.977 31.301 49.514 33.225 48.37 C 35.159 47.229 37.484 46.407 40.15 45.893 C 42.814 45.38 45.819 45.176 49.109 45.272 C 52.408 45.374 55.976 45.765 59.785 46.454 C 63.585 47.139 67.619 48.115 71.823 49.371 C 76.025 50.625 80.4 52.16 84.891 53.963 C 89.381 55.768 93.987 57.84 98.653 60.172 M 148.383 95.373 C 151.464 98.495 154.218 101.597 156.61 104.633 C 159.002 107.669 161.03 110.64 162.661 113.501 C 164.292 116.361 165.523 119.111 166.322 121.705 C 167.121 124.3 167.486 126.74 167.381 128.979 C 167.278 131.217 166.705 133.256 165.627 135.049 M 164.835 61.126 C 165.753 63.007 166.171 65.075 166.128 67.291 C 166.085 69.506 165.581 71.869 164.652 74.339 C 163.723 76.81 162.369 79.386 160.627 82.029 C 158.885 84.672 156.755 87.382 154.273 90.118 C 151.792 92.853 148.959 95.615 145.813 98.361 C 142.665 101.108 139.204 103.84 135.465 106.517 C 131.725 109.194 130.734 109.724 128.295 111.212 M 74.774 134.344 C 73.075 134.802 73.729 134.73 69.628 135.519 C 65.526 136.308 61.606 136.84 57.923 137.111 C 54.24 137.382 50.792 137.392 47.637 137.138 C 44.481 136.883 41.618 136.364 39.099 135.575 C 36.581 134.786 34.408 133.729 32.636 132.399 C 30.863 131.069 29.492 129.466 28.574 127.584 C 27.658 125.705 27.238 123.636 27.282 121.421 C 27.324 119.205 27.829 116.842 28.758 114.372 C 29.687 111.902 31.041 109.325 32.783 106.682 C 34.525 104.039 36.655 101.329 39.136 98.593 C 41.617 95.858 44.45 93.096 47.598 90.35 C 50.744 87.603 54.206 84.871 57.945 82.194 C 61.685 79.517 65.702 76.896 69.96 74.37 C 74.219 71.844 78.718 69.414 83.421 67.12 C 88.125 64.826 92.809 62.777 97.422 60.976 C 102.033 59.176 106.572 57.624 110.985 56.325 C 115.396 55.027 119.68 53.981 123.782 53.192 C 127.884 52.403 131.804 51.871 135.487 51.6 C 139.171 51.329 142.617 51.319 145.772 51.574 C 148.928 51.828 151.792 52.348 154.31 53.136 C 156.829 53.925 159.002 54.982 160.774 56.313 C 162.546 57.642 163.918 59.246 164.835 61.126" style="fill: none; stroke-width: 16.2454px; stroke: rgba(125, 214, 121, 0.36); visibility: hidden;"/>
+    <path d="M 200.687 94.384 C 200.687 151.806 154.138 198.355 96.717 198.355 C 39.296 198.355 -7.253 151.806 -7.253 94.384 C -7.253 36.963 39.296 -9.586 96.717 -9.586 C 154.138 -9.586 200.687 36.963 200.687 94.384 Z M 62.111 38.54 C 60.146 38.272 58.499 38.071 56.498 37.803 C 56.498 37.803 50.513 37.079 47.506 37.11 C 44.311 37.143 41.094 37.375 37.971 38.048 C 35.064 38.675 32.171 39.571 29.603 41.069 C 26.868 42.664 24.37 44.687 22.555 47.281 C 20.767 49.835 19.533 52.815 19.084 55.9 C 18.518 59.788 19.035 63.849 20.071 67.639 C 21.388 72.461 23.845 76.942 26.432 81.219 C 28.719 85 34.312 91.816 34.312 91.816 C 34.312 91.816 30.566 95.968 28.873 98.264 C 26.388 101.634 23.929 105.034 22.295 108.89 C 20.727 112.59 19.456 116.561 19.238 120.574 C 19.058 123.893 19.508 127.327 20.88 130.336 C 21.968 132.722 23.285 134.94 25.309 136.838 C 27.695 139.075 30.636 141.004 33.658 142.255 C 37.488 143.841 41.42 144.466 45.528 145.022 C 49.925 145.617 54.601 145.422 58.944 145.125 C 62.432 144.887 69.357 143.859 69.357 143.859 C 69.357 143.859 71.2 148.441 72.225 150.687 C 73.228 152.885 74.241 155.084 75.431 157.186 C 77.106 160.143 78.846 163.089 80.952 165.757 C 83.349 168.794 85.787 171.812 88.806 174.232 C 91.498 176.39 94.017 177.862 97.274 178.999 C 100.079 179.978 103.314 180.324 106.265 179.983 C 109.585 179.599 112.589 178.433 115.376 176.589 C 118.532 174.501 120.915 171.983 123.193 168.961 C 125.094 166.439 126.653 163.288 127.973 160.419 C 129.603 156.876 131.895 149.09 131.895 149.09 C 131.895 149.09 138.255 150.367 141.16 150.475 C 144.109 150.584 147.068 150.779 150.01 150.559 C 153.255 150.316 156.211 149.961 159.332 149.04 C 162.535 148.095 165.573 146.491 168.146 144.362 C 170.264 142.609 172.258 140.399 173.37 137.884 C 174.93 134.358 175.809 130.629 175.549 126.834 C 175.334 123.69 174.673 120.719 173.56 117.642 C 172.474 114.64 171.042 111.682 169.367 108.965 C 167.835 106.479 166.429 104.163 164.786 101.881 C 163.294 99.808 160.005 95.894 160.005 95.894 C 160.005 95.894 162.975 92.563 164.441 90.627 C 166.525 87.874 168.079 85.846 169.691 82.793 C 171.177 79.978 172.848 76.526 173.56 73.131 C 174.245 69.862 174.538 66.389 173.885 63.115 C 173.149 59.423 171.745 56.367 169.423 53.403 C 167.516 50.968 164.662 48.88 161.921 47.447 C 159.204 46.027 156.19 45.038 153.188 44.419 C 149.5 43.658 145.717 43.424 141.952 43.325 C 139.399 43.258 136.84 43.331 134.294 43.527 C 131.207 43.765 125.08 44.706 125.08 44.706 C 125.08 44.706 123.413 40.3 122.278 37.812 C 120.883 34.755 119.436 31.755 117.71 28.872 C 116.059 26.113 114.424 23.389 112.431 20.866 C 110.559 18.496 108.621 16.122 106.275 14.22 C 103.845 12.249 101.263 10.354 98.358 9.19 C 96.193 8.322 93.881 7.686 91.552 7.561 C 89.273 7.438 86.347 7.776 84.161 8.431 C 81.496 9.229 79.687 10.258 77.425 11.876 C 75.296 13.399 73.316 15.581 71.723 17.659 C 69.686 20.317 67.897 23.269 66.504 26.314 C 64.706 30.245 62.111 38.54 62.111 38.54 Z" style="paint-order: fill; stroke-width: 10.3125px;"/>
+    <path style="" d="M 77.798 42.705 C 77.798 42.705 79.085 38.315 79.938 36.197 C 80.883 33.85 81.87 31.493 83.223 29.355 C 84.113 27.949 85.14 26.603 86.365 25.477 C 86.988 24.905 87.668 24.338 88.464 24.052 C 89.2 23.787 90.027 23.717 90.801 23.832 C 91.813 23.982 92.768 24.461 93.641 24.994 C 95.088 25.878 96.323 27.088 97.504 28.305 C 98.733 29.571 99.802 30.989 100.826 32.425 C 101.794 33.782 102.648 35.218 103.483 36.66 C 104.268 38.018 104.982 39.416 105.692 40.815 C 106.338 42.088 106.969 43.369 107.558 44.669 C 108.121 45.912 109.149 48.441 109.149 48.441 C 109.149 48.441 105.706 49.401 104.008 49.955 C 102.524 50.439 99.6 51.537 99.6 51.537 C 99.6 51.537 95.22 49.543 93.011 48.59 C 90.947 47.699 88.878 46.818 86.784 45.999 C 83.813 44.837 77.798 42.705 77.798 42.705 Z"/>
+    <path style="" d="M 46.297 80.878 C 46.297 80.878 43.894 77.975 42.757 76.432 C 41.315 74.474 39.91 72.454 38.715 70.336 C 37.647 68.443 36.653 66.485 35.97 64.422 C 35.478 62.936 34.998 61.39 35.017 59.825 C 35.029 58.799 35.168 57.696 35.713 56.827 C 36.176 56.088 36.979 55.594 37.748 55.183 C 39.197 54.409 40.838 54.015 42.453 53.718 C 44.427 53.355 46.455 53.316 48.462 53.345 C 50.7 53.377 52.929 53.667 55.149 53.955 C 57.049 54.201 58.941 54.521 60.817 54.909 C 62.596 55.276 64.357 55.728 66.109 56.208 C 68.391 56.833 70.655 57.525 72.902 58.265 C 74.89 58.919 78.744 60.327 78.744 60.327 C 78.744 60.327 72.833 63.415 69.924 65.043 C 67.681 66.298 65.456 67.587 63.268 68.937 C 61.111 70.268 58.99 71.657 56.892 73.079 C 54.973 74.38 53.077 75.716 51.211 77.093 C 49.547 78.321 46.297 80.878 46.297 80.878 Z"/>
+    <path style="" d="M 113.595 126.742 C 110.252 125.415 106.939 124.01 103.677 122.496 C 100.534 121.038 97.438 119.476 94.383 117.841 C 91.176 116.124 88.018 114.312 84.905 112.429 C 82.314 110.862 79.765 109.222 77.252 107.533 C 74.755 105.855 72.295 104.121 69.877 102.331 C 67.504 100.575 65.163 98.775 62.881 96.902 C 61.139 95.472 57.775 92.472 57.775 92.472 C 57.775 92.472 62.02 89.197 64.219 87.666 C 67.002 85.729 69.861 83.892 72.752 82.129 C 75.055 80.725 77.39 79.397 79.764 78.116 C 82.368 76.711 85.004 75.366 87.669 74.08 C 90.106 72.904 92.568 71.777 95.058 70.717 C 97.692 69.596 100.358 68.55 103.04 67.55 C 105.334 66.695 107.648 65.895 109.973 65.131 C 111.343 64.681 114.107 63.857 114.107 63.857 C 114.107 63.857 115.693 70.335 116.358 73.602 C 117.035 76.926 117.623 80.269 118.127 83.624 C 118.532 86.318 118.86 89.024 119.134 91.734 C 119.44 94.762 119.68 97.799 119.844 100.838 C 120.018 104.053 120.114 107.273 120.134 110.493 C 120.151 113.244 120.103 115.996 119.991 118.745 C 119.911 120.709 119.758 122.67 119.613 124.63 C 119.51 126.027 119.384 127.422 119.263 128.819 C 119.263 128.819 115.465 127.484 113.595 126.742 Z"/>
+    <path style="" d="M 129.983 60.348 C 129.983 60.348 134.177 59.814 136.25 59.696 C 138.523 59.567 140.768 59.453 143.025 59.535 C 144.811 59.6 146.604 59.73 148.362 60.053 C 149.996 60.353 151.664 60.617 153.171 61.304 C 154.644 61.975 156.208 62.751 157.177 64.047 C 157.678 64.717 157.919 65.597 157.992 66.435 C 158.118 67.869 157.738 69.322 157.33 70.702 C 156.866 72.271 156.12 73.752 155.326 75.183 C 154.229 77.159 152.913 79.013 151.537 80.805 C 150.147 82.615 148.602 84.304 147.04 85.968 C 145.731 87.362 144.354 88.691 142.959 89.999 C 141.722 91.159 140.461 92.299 139.159 93.382 C 138.068 94.29 135.833 96.039 135.833 96.039 C 135.833 96.039 135.304 90.241 134.963 87.35 C 134.641 84.615 134.275 81.885 133.852 79.164 C 133.482 76.786 133.063 74.416 132.606 72.053 C 132.164 69.769 131.675 67.495 131.161 65.226 C 130.791 63.595 130.364 61.958 129.983 60.348 Z"/>
+    <path style="" d="M 136.368 115.794 C 136.368 115.794 140.443 112.987 142.427 111.511 C 144.345 110.084 148.074 107.093 148.074 107.093 C 148.074 107.093 150.464 109.928 151.571 111.414 C 152.785 113.043 153.99 114.688 155.016 116.441 C 156.21 118.481 157.365 120.572 158.155 122.8 C 158.713 124.372 159.222 126.012 159.262 127.68 C 159.288 128.749 159.266 129.929 158.705 130.839 C 158.037 131.923 156.803 132.598 155.643 133.124 C 153.879 133.923 151.885 134.119 149.96 134.334 C 148.3 134.52 146.618 134.452 144.948 134.4 C 143.432 134.353 141.918 134.23 140.412 134.058 C 138.615 133.852 135.053 133.209 135.053 133.209 C 135.053 133.209 135.677 127.609 135.891 124.801 C 136.12 121.803 136.368 115.794 136.368 115.794 Z"/>
+    <path style="" d="M 81.607 129.305 C 81.607 129.305 86.076 131.836 88.347 133.033 C 91.014 134.438 93.702 135.804 96.431 137.085 C 98.991 138.286 101.589 139.405 104.201 140.489 C 106.643 141.502 109.109 142.456 111.584 143.383 C 113.113 143.956 116.198 145.031 116.198 145.031 C 116.198 145.031 115.106 148.801 114.412 150.635 C 113.697 152.524 112.925 154.4 111.967 156.178 C 111.162 157.671 110.334 159.186 109.206 160.453 C 108.119 161.674 106.973 163.051 105.424 163.574 C 104.368 163.931 103.147 163.78 102.084 163.446 C 100.668 163.001 99.465 162.006 98.338 161.041 C 96.631 159.581 95.221 157.792 93.865 156.001 C 92.457 154.141 91.237 152.14 90.089 150.109 C 88.665 147.589 87.422 144.967 86.243 142.323 C 85.357 140.337 84.555 138.313 83.821 136.266 C 82.999 133.974 81.607 129.305 81.607 129.305 Z"/>
+    <path style="" d="M 61.672 116.49 C 61.672 116.49 62.562 120.815 63.052 122.967 C 63.449 124.711 64.316 128.182 64.316 128.182 C 64.316 128.182 60.156 128.795 58.062 128.959 C 55.771 129.139 53.469 129.234 51.172 129.187 C 49.43 129.151 47.683 129.049 45.959 128.799 C 44.31 128.56 42.648 128.282 41.073 127.737 C 39.934 127.343 38.798 126.862 37.821 126.156 C 37.124 125.652 36.411 125.074 36.02 124.307 C 35.472 123.231 35.342 121.943 35.406 120.737 C 35.48 119.328 36.032 117.972 36.558 116.663 C 37.186 115.1 38.049 113.637 38.931 112.202 C 39.819 110.757 40.818 109.381 41.857 108.041 C 43.07 106.478 45.711 103.527 45.711 103.527 C 45.711 103.527 49.104 106.559 50.851 108.016 C 53.087 109.881 55.385 111.67 57.683 113.458 C 59.001 114.484 61.672 116.49 61.672 116.49 Z"/>
+  </g>
+</svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://github.com/easyscience/shapes" target="_blank" rel="noopener" title="EasyShapes Project Home on GitHub" class="md-social__link">
+      <?xml version="1.0" encoding="utf-8"?>
+<svg viewBox="0 0 65 65" xmlns="http://www.w3.org/2000/svg" xmlns:bx="https://boxy-svg.com" height="65px" width="65px">
+  <defs>
+    <bx:grid x="0" y="0" width="190" height="80"/>
+    <bx:export>
+      <bx:file format="svg" excluded="true"/>
+      <bx:file format="png"/>
+    </bx:export>
+  </defs>
+  <path d="M 64.5 32.5 C 64.5 50.173 50.173 64.5 32.5 64.5 C 14.827 64.5 0.5 50.173 0.5 32.5 C 0.5 14.827 14.827 0.5 32.5 0.5 C 50.173 0.5 64.5 14.827 64.5 32.5 Z M 40.356 21.805 L 40.042 24.789 L 45.355 25.347 C 45.717 25.787 46.186 26.14 46.869 26.212 C 47.438 26.272 48.076 26.064 48.484 25.734 C 48.891 25.404 49.227 24.823 49.287 24.254 C 49.347 23.685 49.139 23.047 48.809 22.639 C 48.479 22.232 47.898 21.896 47.329 21.836 C 46.649 21.765 46.118 22.018 45.674 22.364 L 40.356 21.805 Z M 39.145 18.406 L 40.268 21.187 L 45.221 19.187 C 45.747 19.405 46.326 19.497 46.963 19.24 C 47.494 19.025 47.96 18.542 48.165 18.06 C 48.369 17.577 48.393 16.906 48.179 16.376 C 47.965 15.845 47.482 15.379 46.999 15.174 C 46.516 14.97 45.845 14.946 45.315 15.16 C 44.681 15.416 44.331 15.889 44.102 16.403 L 39.145 18.406 Z M 36.532 15.931 L 38.863 17.819 L 42.225 13.669 C 42.791 13.605 43.342 13.404 43.774 12.87 C 44.134 12.426 44.308 11.777 44.253 11.256 C 44.198 10.734 43.894 10.136 43.449 9.776 C 43.005 9.416 42.357 9.242 41.835 9.297 C 41.313 9.352 40.715 9.657 40.355 10.101 C 39.924 10.633 39.848 11.215 39.896 11.777 L 36.532 15.931 Z M 32.942 15.259 L 35.919 15.625 L 36.57 10.323 C 37.017 9.969 37.378 9.507 37.461 8.825 C 37.531 8.257 37.335 7.615 37.012 7.202 C 36.689 6.79 36.114 6.443 35.546 6.373 C 34.978 6.303 34.337 6.5 33.923 6.823 C 33.511 7.146 33.164 7.721 33.094 8.289 C 33.011 8.967 33.255 9.502 33.593 9.953 L 32.942 15.259 Z M 29.604 16.604 L 32.277 15.242 L 29.852 10.483 C 30.024 9.939 30.065 9.354 29.753 8.742 C 29.494 8.233 28.972 7.81 28.473 7.648 C 27.975 7.487 27.304 7.521 26.794 7.781 C 26.285 8.04 25.862 8.562 25.7 9.061 C 25.539 9.559 25.573 10.23 25.833 10.74 C 26.143 11.349 26.644 11.656 27.177 11.84 L 29.604 16.604 Z M 27.447 19.413 L 29.081 16.897 L 24.602 13.988 C 24.479 13.432 24.222 12.904 23.646 12.53 C 23.166 12.219 22.503 12.114 21.99 12.223 C 21.478 12.332 20.914 12.697 20.603 13.177 C 20.291 13.657 20.186 14.32 20.295 14.833 C 20.405 15.345 20.769 15.909 21.249 16.22 C 21.823 16.593 22.41 16.608 22.964 16.502 L 27.447 19.413 Z M 26.869 22.98 L 27.183 19.997 L 21.871 19.438 C 21.509 18.998 21.04 18.645 20.357 18.573 C 19.788 18.513 19.15 18.721 18.742 19.051 C 18.336 19.381 17.999 19.962 17.939 20.531 C 17.879 21.1 18.087 21.738 18.417 22.146 C 18.747 22.553 19.328 22.889 19.897 22.949 C 20.577 23.021 21.108 22.768 21.552 22.421 L 26.869 22.98 Z M 28.043 26.378 L 26.871 23.616 L 21.954 25.703 C 21.424 25.494 20.843 25.412 20.211 25.68 C 19.684 25.904 19.227 26.395 19.03 26.881 C 18.835 27.367 18.822 28.039 19.045 28.565 C 19.269 29.091 19.76 29.549 20.246 29.746 C 20.732 29.941 21.404 29.954 21.93 29.731 C 22.56 29.463 22.901 28.985 23.122 28.466 L 28.043 26.378 Z M 30.807 28.609 L 28.349 26.888 L 25.286 31.263 C 24.726 31.366 24.19 31.605 23.796 32.168 C 23.468 32.636 23.339 33.295 23.431 33.811 C 23.522 34.327 23.867 34.904 24.336 35.232 C 24.804 35.56 25.463 35.688 25.98 35.597 C 26.496 35.505 27.072 35.16 27.4 34.691 C 27.792 34.131 27.828 33.545 27.741 32.988 L 30.807 28.609 Z M 30.475 35.209 L 33.359 36.036 L 34.831 30.901 C 35.328 30.621 35.756 30.221 35.946 29.561 C 36.103 29.011 36.01 28.346 35.755 27.887 C 35.501 27.43 34.987 26.997 34.437 26.84 C 33.887 26.682 33.223 26.775 32.764 27.03 C 32.306 27.284 31.874 27.798 31.716 28.348 C 31.527 29.005 31.684 29.572 31.948 30.07 L 30.475 35.209 Z M 34.172 36.394 L 36.536 38.241 L 39.824 34.032 C 40.389 33.958 40.937 33.748 41.36 33.207 C 41.712 32.756 41.874 32.105 41.81 31.584 C 41.746 31.064 41.431 30.471 40.981 30.119 C 40.53 29.767 39.879 29.604 39.358 29.668 C 38.838 29.733 38.245 30.047 37.893 30.498 C 37.471 31.037 37.405 31.621 37.463 32.181 L 34.172 36.394 Z M 37.102 38.862 L 38.079 41.698 L 43.129 39.96 C 43.643 40.206 44.217 40.327 44.867 40.104 C 45.407 39.917 45.898 39.46 46.128 38.988 C 46.357 38.517 46.416 37.848 46.23 37.307 C 46.044 36.766 45.586 36.276 45.115 36.046 C 44.644 35.817 43.975 35.757 43.434 35.943 C 42.787 36.166 42.413 36.619 42.157 37.121 L 37.102 38.862 Z M 38.249 42.418 L 37.935 45.402 L 43.247 45.96 C 43.609 46.4 44.078 46.753 44.761 46.825 C 45.33 46.885 45.968 46.677 46.375 46.347 C 46.782 46.017 47.119 45.436 47.179 44.867 C 47.239 44.298 47.031 43.66 46.701 43.252 C 46.371 42.845 45.79 42.509 45.221 42.449 C 44.54 42.378 44.01 42.631 43.565 42.977 L 38.249 42.418 Z M 37.69 46.014 L 35.761 48.312 L 39.853 51.745 C 39.907 52.313 40.098 52.867 40.624 53.309 C 41.062 53.677 41.708 53.862 42.23 53.816 C 42.752 53.77 43.356 53.476 43.724 53.038 C 44.091 52.6 44.276 51.955 44.231 51.432 C 44.184 50.91 43.891 50.306 43.453 49.938 C 42.929 49.499 42.348 49.412 41.785 49.45 L 37.69 46.014 Z M 35.144 48.625 L 32.325 49.651 L 34.151 54.67 C 33.914 55.188 33.803 55.764 34.038 56.41 C 34.234 56.947 34.7 57.43 35.175 57.651 C 35.65 57.872 36.32 57.92 36.858 57.724 C 37.395 57.529 37.878 57.063 38.1 56.587 C 38.32 56.112 38.368 55.442 38.172 54.905 C 37.939 54.262 37.479 53.896 36.972 53.648 L 35.144 48.625 Z M 31.481 49.643 L 28.518 49.174 L 27.683 54.449 C 27.224 54.787 26.847 55.237 26.739 55.916 C 26.65 56.48 26.824 57.129 27.132 57.553 C 27.441 57.977 28.003 58.343 28.568 58.432 C 29.133 58.522 29.781 58.348 30.206 58.04 C 30.629 57.731 30.996 57.169 31.085 56.604 C 31.192 55.928 30.967 55.385 30.645 54.923 L 31.481 49.643 Z M 27.735 48.834 L 25.436 46.905 L 22.003 50.997 C 21.436 51.051 20.881 51.242 20.439 51.768 C 20.072 52.206 19.887 52.851 19.933 53.374 C 19.979 53.896 20.273 54.5 20.711 54.868 C 21.149 55.235 21.794 55.42 22.317 55.375 C 22.838 55.328 23.442 55.035 23.81 54.596 C 24.25 54.072 24.337 53.491 24.298 52.929 L 27.735 48.834 Z M 25.015 46.137 L 24.088 43.284 L 19.009 44.934 C 18.499 44.679 17.927 44.548 17.274 44.76 C 16.73 44.937 16.231 45.386 15.993 45.853 C 15.756 46.32 15.685 46.988 15.861 47.532 C 16.038 48.076 16.487 48.575 16.955 48.813 C 17.422 49.05 18.089 49.121 18.634 48.945 C 19.284 48.733 19.666 48.286 19.931 47.789 L 25.015 46.137 Z" style="stroke-width: 10.3125px; transform-box: fill-box; transform-origin: 50% 50%;" transform="matrix(1, 0.000003, -0.000003, 1, 0, 0)"/>
+</svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://github.com/easyscience/shapes-app" target="_blank" rel="noopener" title="EasyShapes Application Source Code on GitHub" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.annotate", "content.code.copy", "content.tooltips", "navigation.footer", "navigation.indexes", "navigation.top", "navigation.tracking", "search.highlight", "search.share", "search.suggest", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../assets/_markdown_exec_pyodide.js"></script>
+      
+        <script src="../../assets/javascripts/extra.js"></script>
+      
+        <script src="../../assets/javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  <script data-mkdocs-jupyter-mathjax="{&quot;url&quot;: &quot;https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js&quot;, &quot;version&quot;: 4}">
+/* Shared by full pages and Material's instant navigation. */
+(() => {
+  const config = JSON.parse(document.currentScript.dataset.mkdocsJupyterMathjax);
+  if (window.mkdocsJupyterMathJax) return;
+
+  let loading;
+  let queue = Promise.resolve();
+  let previous = [];
+
+  const ready = async () => {
+    if (!loading) {
+      loading = (async () => {
+        let math = window.MathJax;
+        if (!math?.typesetPromise) {
+          const url = new URL(config.url, document.baseURI).href;
+          const existing = Array.from(document.scripts).find(script =>
+            script.src && (script.src === url || script.id === 'MathJax-script' ||
+              (/mathjax/i.test(script.src) &&
+               /\/(?:MathJax|latest|(?:tex|mml)(?:-mml)?-(?:chtml|svg))\.js(?:[?#]|$)/i.test(script.src))));
+          if (existing) {
+            if (!math?.startup?.promise) {
+              await new Promise((resolve, reject) => {
+                existing.addEventListener('load', resolve, { once: true });
+                existing.addEventListener('error', reject, { once: true });
+              });
+            }
+          } else {
+            // Keep site macros, delimiters and startup hooks when supplied.
+            const options = math || {};
+            window.MathJax = {
+              ...options,
+              loader: {
+                ...options.loader,
+                load: Array.from(new Set(['ui/safe', ...(options.loader?.load || [])]))
+              },
+              startup: { typeset: false, ...options.startup },
+              tex: {
+                tags: 'ams',
+                useLabelIds: true,
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true,
+                processEnvironments: true,
+                ...options.tex
+              }
+            };
+            await new Promise((resolve, reject) => {
+              const script = document.createElement('script');
+              script.src = config.url;
+              script.id = 'MathJax-script';
+              script.async = true;
+              script.onload = resolve;
+              script.onerror = reject;
+              document.head.appendChild(script);
+            });
+          }
+        }
+        math = window.MathJax;
+        await math.startup.promise;
+        return math;
+      })();
+    }
+    const math = await loading;
+    // A site owner can extend the v3 queue again on each navigation.
+    await math.startup.promise;
+    return math;
+  };
+
+  const unrendered = node => {
+    if (node.matches('mjx-container')) return [];
+    if (!node.querySelector('mjx-container')) return [node];
+    // In v3, scanning generated assistive MathML again produces nested output.
+    return Array.from(node.children).flatMap(unrendered);
+  };
+
+  const refresh = () => {
+    // A separate chain also serializes v3, without changing v4's startup promise.
+    queue = queue.then(async () => {
+      const notebooks = Array.from(document.querySelectorAll('.jupyter-wrapper'));
+      if (!notebooks.length && !previous.length) return;
+      if (notebooks.length === previous.length &&
+          notebooks.every((node, index) => node === previous[index])) return;
+      const math = await ready();
+      if (previous.length) {
+        math.typesetClear(previous);
+        math.texReset();
+      }
+      previous = notebooks.filter(node => node.isConnected);
+      const pending = previous.flatMap(unrendered);
+      if (pending.length) await math.typesetPromise(pending);
+    }).catch(error => console.error('mkdocs-jupyter: MathJax rendering failed', error));
+    return queue;
+  };
+
+  window.mkdocsJupyterMathJax = { refresh };
+  const start = () => {
+    if (typeof document$ !== 'undefined') document$.subscribe(refresh);
+    else refresh();
+  };
+  // Theme bundles and user-provided MathJax scripts can follow notebook content.
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start, { once: true });
+  } else start();
+})();
+
+</script>
+</body>
+</html>
