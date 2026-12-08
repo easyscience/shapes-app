@@ -11,14 +11,12 @@ QtObject {
         'namePrefixForLogo': 'easy',
         'nameSuffixForLogo': 'shapes',
         'homePageUrl': 'https://easyscience.github.io/shapes-app/',
-        // Deep links need the version folder: dev/ until the first
-        // release, latest/ after it
-        'docsUrl': 'https://easyscience.github.io/shapes-app/dev/',
+        // Deep links need the version folder
+        'docsUrl': 'https://easyscience.github.io/shapes-app/latest/',
         'discussionsUrl': 'https://github.com/easyscience/shapes/discussions',
         'issuesUrl': 'https://github.com/easyscience/shapes-app/issues',
         'licenseUrl': 'https://github.com/easyscience/shapes-app/blob/master/LICENSE',
-        // develop until the first release puts the file on master
-        'dependenciesUrl': 'https://github.com/easyscience/shapes-app/blob/develop/DEPENDENCIES.md',
+        'dependenciesUrl': 'https://github.com/easyscience/shapes-app/blob/master/DEPENDENCIES.md',
         'version': typeof pyAppVersion !== 'undefined' ? pyAppVersion : 'mock',
         'icon': Qt.resolvedUrl('../Resources/Logos/App.png'),
         'date': typeof pyAppDate !== 'undefined' ? pyAppDate : new Date().toISOString().slice(0,10),

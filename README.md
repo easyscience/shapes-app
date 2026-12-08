@@ -26,14 +26,15 @@ License:
 
 ### For Users
 
-- 📖 [Documentation](https://easyscience.github.io/shapes-app/dev)
+- 📖 [Documentation](https://easyscience.github.io/shapes-app/latest)
 - 🚀
-  [Getting Started](https://easyscience.github.io/shapes-app/dev/introduction)
-- 🧪 [Tutorials](https://easyscience.github.io/shapes-app/dev/tutorials)
+  [Getting Started](https://easyscience.github.io/shapes-app/latest/introduction)
+- 🧪
+  [Tutorials](https://easyscience.github.io/shapes-app/latest/tutorials)
 - 💬
-  [Questions and Feedback](https://easyscience.github.io/shapes-app/dev/introduction/#questions-and-feedback)
+  [Questions and Feedback](https://easyscience.github.io/shapes-app/latest/introduction/#questions-and-feedback)
 - 🧾
-  [Citation](https://easyscience.github.io/shapes-app/dev/introduction/#citation)
+  [Citation](https://easyscience.github.io/shapes-app/latest/introduction/#citation)
 
 ### For Contributors
 
@@ -41,6 +42,8 @@ License:
 - 🐞 [Issue Tracker](https://github.com/easyscience/shapes-app/issues)
 - 💡 [Discussions](https://github.com/easyscience/shapes/discussions)
 - 🤝
-  [Contributing Guide](https://github.com/easyscience/shapes-app/blob/develop/CONTRIBUTING.md)
+  [Contributing Guide](https://github.com/easyscience/shapes-app/blob/master/CONTRIBUTING.md)
+- 🛠
+  [Development Setup](https://github.com/easyscience/shapes-app/blob/master/DEVELOPMENT.md)
 - 🛡
   [Code of Conduct](https://github.com/easyscience/.github/blob/master/CODE_OF_CONDUCT.md)

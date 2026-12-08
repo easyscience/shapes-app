@@ -31,8 +31,8 @@ The **Create project** dialog has three fields. All are optional:
 - **Location** – the folder to save the project in.
   :material-folder-open: picks one. It must be new or empty. Empty saves
   to `Projects/<name>-<ID>` in Shapespyer's data folder (see
-  [Installation & Setup](../installation-and-setup/index.md) for where
-  it is).
+  [Installation & Setup](../installation-and-setup/index.md#where-easyshapes-keeps-your-data)
+  for where it is).
 
 The new project is written to disk at its first save.
 
