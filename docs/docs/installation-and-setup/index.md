@@ -4,14 +4,9 @@ icon: material/cog-box
 
 # :material-cog-box: Installation & Setup
 
-**EasyShapes** is a cross-platform desktop application for Windows,
-macOS, and Linux, compatible with **Python 3.11** through **3.13**.
+**EasyShapes** is a desktop application for Windows, macOS and Linux.
 
-There are two ways to install EasyShapes: the packaged application,
-which needs nothing else, or the source code with
-[**Pixi**](https://pixi.prefix.dev).
-
-## Installing the application <small>recommended</small> { #installing-the-application data-toc-label="Installing the application" }
+## Installing the application
 
 {% set app_version = (vars.docs_version or 'dev').split('.post')[0] %}
 {% if app_version == 'dev' %}
