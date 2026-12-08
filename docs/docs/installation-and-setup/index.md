@@ -6,9 +6,11 @@ icon: material/cog-box
 
 {% set app_version = (vars.docs_version or 'dev').split('.post')[0] %}
 {% if app_version == 'dev' %}
-This page describes the development version, which has no packaged
-application. Download the latest release from the
+These are the docs of the development version. Installers exist only
+for releases, on the
 [GitHub Releases page](https://github.com/easyscience/shapes-app/releases).
+To run the development version from its source code, see
+[DEVELOPMENT.md](https://github.com/easyscience/shapes-app/blob/develop/DEVELOPMENT.md).
 {% else %}
 ## Downloading the installer
 
