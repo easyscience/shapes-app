@@ -8,15 +8,18 @@ For branches, pull requests and code checks, see
 
 ## Workspace
 
-Clone shapes-app and EasyApp into the same folder:
+Get shapes-app and set up its environment as described in
+[CONTRIBUTING.md](CONTRIBUTING.md), sections
+[2](CONTRIBUTING.md#2-getting-the-code) and
+[3](CONTRIBUTING.md#3-setting-up-the-development-environment). Then
+clone EasyApp into the folder that holds shapes-app:
 
 ```txt
-git clone --branch develop https://github.com/easyscience/shapes-app.git
 git clone --branch develop https://github.com/easyscience/EasyApp.git
 ```
 
 The Qt Creator project, `src/easyshapes_app.qmlproject`, reads
-EasyApp's QML from the EasyApp folder next to shapes-app.
+EasyApp's QML from there.
 
 Keep the workspace out of OneDrive and other synced folders. Pixi
 keeps its environment in `shapes-app/.pixi/`, and synced folders on
@@ -24,19 +27,11 @@ Windows can break it.
 
 ## Running the app with Pixi
 
-Install [Git](https://git-scm.com/downloads) and
-[Pixi](https://pixi.prefix.dev/latest/installation). Then, in the
-`shapes-app` folder:
+In the `shapes-app` folder:
 
 ```txt
-pixi install
-pixi run post-install
 pixi run easyshapes-py
 ```
-
-`pixi install` installs Python and every package, including the tools
-for tests and documentation. `pixi run post-install` adds prettier,
-which the format checks use.
 
 After `git pull`, run `pixi install` again. Don't use `pixi update` for
 this: it moves packages past the versions `pixi.lock` pins.
