@@ -4,17 +4,13 @@ icon: material/cog-box
 
 # :material-cog-box: Installation & Setup
 
-**EasyShapes** is a desktop application for Windows, macOS and Linux.
-
-## Installing the application
-
 {% set app_version = (vars.docs_version or 'dev').split('.post')[0] %}
 {% if app_version == 'dev' %}
 This page describes the development version, which has no packaged
 application. Download the latest release from the
 [GitHub Releases page](https://github.com/easyscience/shapes-app/releases).
 {% else %}
-#### Downloading the installer
+## Downloading the installer
 
 - Windows (64-bit):
   [EasyShapes-{{ app_version }}-windows-x86_64.exe](https://github.com/easyscience/shapes-app/releases/download/v{{
@@ -34,7 +30,7 @@ Then start the installer:
 - Linux: unzip the `.zip`, then run the `.run` file inside it. It
   installs into `~/EasyShapes` in your home folder.
 
-#### Installing from a terminal
+## Installing from a terminal
 
 One line downloads the installer for your system and starts it.
 
@@ -71,7 +67,7 @@ One line downloads the installer for your system and starts it.
 
 <!-- prettier-ignore-end -->
 
-#### Updating and uninstalling
+## Updating and uninstalling
 
 - To update, uninstall the earlier version first. The installer doesn't
   install over an existing installation.
