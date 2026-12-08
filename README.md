@@ -43,5 +43,7 @@ License:
 - 💡 [Discussions](https://github.com/easyscience/shapes/discussions)
 - 🤝
   [Contributing Guide](https://github.com/easyscience/shapes-app/blob/master/CONTRIBUTING.md)
+- 🛠
+  [Development Setup](https://github.com/easyscience/shapes-app/blob/master/DEVELOPMENT.md)
 - 🛡
   [Code of Conduct](https://github.com/easyscience/.github/blob/master/CODE_OF_CONDUCT.md)
